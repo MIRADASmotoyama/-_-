@@ -83,11 +83,8 @@ img.fig { width: 100%; border: 1px solid #dde3e9; border-radius: 6px; margin: 6p
 #show .nav2 button { font-size: 15px; margin: 0 6px; padding: 6px 14px; border-radius: 8px; border: 0; cursor: pointer; }
 footer { font-size: 12px; color: #6b7785; text-align: center; padding: 20px; }
 .rv { margin: 6px 0 10px; } .rv .g { font-weight: bold; color: var(--navy); margin: 10px 0 2px; border-left: 4px solid var(--main); padding-left: 6px; }
-.rq { margin: 5px 0; font-size: 14.5px; } .rq input.bl { font: inherit; border: 0; border-bottom: 2px solid #555; background: #fffef8; width: 9em; padding: 0 4px; }
-.rq select { font: inherit; font-size: 14.5px; } .rq .mk { font-weight: bold; color: var(--navy); margin-left: 6px; }
-.score { font-weight: bold; color: var(--navy); margin-left: 8px; }
-.reads label { display: block; font-size: 14.5px; padding: 2px 0; }
-.sl ul { margin: 0; padding-left: 1.2em; } #show .sl ul { font-size: clamp(14px, 2.4vw, 30px); }
+.sl ul { margin: 0 0 1% 0; padding-left: 1.2em; font-size: 9.5px; line-height: 1.45; } .sl .gt { font-weight: bold; color: var(--main); font-size: 10.5px; line-height: 1.4; }
+#show .sl ul { font-size: clamp(12px, 1.9vw, 25px); } #show .sl .gt { font-size: clamp(13px, 2.1vw, 27px); }
 @media print {
   nav, .tools, details, footer, .add, .del, #dock, .sbtn, .go, #toast { display: none !important; }
   body { background: #fff; }
@@ -231,110 +228,49 @@ function newsPage() {
 見出しはそのまま書き写し、リンク（URL）があれば貼っておくと、あとで読み直せる。<br><small>個人の名前や住所など、書かなくてよいことは書かない。</small></div>
 <button class="add" onclick="newsAdd()">＋ 記事を追加</button><div id="newsList"></div></section>`;
 }
-/* ---------- 知識の復習（発表資料タブ） ---------- */
-const REVIEW = [
- {g: "第1回　新聞の読み方", qs: [
-  ["blank", "新聞の4つの部品：見出し・本文・写真や図表・", ["発行日", "はっこうび"], "発行日"],
-  ["blank", "ニュースを読む4ステップ：事実 → ", ["原因", "げんいん"], "原因", " → 影響 → 未来"],
-  ["choice", "10代が平日1日に新聞を読む時間の平均は？（総務省の調査）", ["約30分", "約10分", "約0.4分"], 2],
-  ["ox", "新聞の発行日と、出来事が起きた日は、いつも同じ", "×"]]},
- {g: "第2回　情報の正しさ", qs: [
-  ["choice", "「2026年11月2日の週、お米5kgの平均は2,747円だった（農林水産省）」は？", ["事実", "意見", "予想"], 0],
-  ["choice", "「お米が安くなって、とてもうれしい」は？", ["事実", "意見", "予想"], 1],
-  ["choice", "「来年は、お米がもっと安くなるにちがいない」は？", ["事実", "意見", "予想"], 2],
-  ["blank", "情報を確かめる3つの方法：だれが出した？・いつの情報？・ほかの情報と", ["くらべ", "比べ"], "くらべる"]]},
- {g: "第3回　事実をつかむ", qs: [
-  ["blank", "事実をつかむ4つの問い：いつ・どこで・だれが・", ["何を", "なにを"], "何を"],
-  ["blank", "数字には「単位」と「", ["くらべる相手", "比べる相手", "くらべるあいて"], "くらべる相手", "」をそえる"],
-  ["choice", "65歳以上の割合は29.6％（前の年は29.4％）。ひと言で言うと？（総務省統計局）", ["0.2ポイント上がった", "0.2ポイント下がった", "変わらない"], 0]]},
- {g: "第4回　原因を考える", qs: [
-  ["ox", "「月曜に赤い服を着た → 火曜にテストで100点」。赤い服は100点の原因と言える", "×"],
-  ["ox", "原因は、いつも1つだけ", "×"],
-  ["choice", "記事に書いてある理由につける印は？（自分の考えは△）", ["○", "×", "？"], 0]]},
- {g: "第5回　影響を考える", qs: [
-  ["blank", "同じニュースでも、", ["立場", "たちば"], "立場", "によって影響はちがう（買う人・お店・作る人）"],
-  ["choice", "お米が1年前より安くなった。収入がへってこまるのは？（報道）", ["お米を買う人", "お米を作る農家"], 1]]},
- {g: "第6回　ニュースを比べて読み直す", qs: [
-  ["choice", "同じテーマの2つの記事で、焦点がちがうのはなぜ？", ["取り上げる事実や、話を聞いた相手がちがうから", "どちらかがまちがっているから"], 0]]},
- {g: "第7回　未来を考える", qs: [
-  ["ox", "条件が変われば、見通しも変わる", "○"],
-  ["choice", "将来の予想にセットで書くのは？", ["根拠", "自分の名前", "感想だけ"], 0]]},
- {g: "第8回　発表しよう", qs: [
-  ["blank", "発表は", ["出典", "しゅってん"], "出典", "から話すと、聞き手が確かめられる"]]}];
-const READS = ["4ステップ（事実 → 原因 → 影響 → 未来）で読む", "事実・意見・予想を分ける", "だれが・いつ・くらべる、で確かめる",
-  "いつ・どこで・だれが・何を、で事実をつかむ", "数字は、単位とくらべる相手を見る", "順番と原因を分ける",
-  "書いてある理由（○）と自分の考え（△）を分ける", "立場ごとに影響を考える", "「もし〜なら」と根拠で将来を考える", "2つの資料を読みくらべる"];
-const norm = x => String(x).replace(/[\s　、。「」]/g, "");
+/* ---------- 知識の復習（各回のまとめ。そのままスライドに入る） ---------- */
+function komaTitle(n) { return DATA.komas[n].label + "　" + DATA.komas[n].title; }
 function reviewHtml() {
-  let h = "", n = 0;
-  REVIEW.forEach(({g, qs}) => {
-    h += `<div class="g">${esc(g)}</div>`;
-    qs.forEach(q => { const k = "rv:" + n, v = get(k); n++;
-      if (q[0] === "blank") h += `<div class="rq">${n}. ${esc(q[1])}<input class="bl" data-rv="${n - 1}" value="${esc(v)}" oninput="set('${k}',this.value)">${esc(q[4] || "")}<span class="mk" id="mk${n - 1}"></span></div>`;
-      else if (q[0] === "choice") h += `<div class="rq">${n}. ${esc(q[1])}<br><select data-rv="${n - 1}" onchange="set('${k}',this.value)"><option value=""></option>${q[2].map((o, j) => `<option value="${j}" ${v === String(j) ? "selected" : ""}>${esc(o)}</option>`).join("")}</select><span class="mk" id="mk${n - 1}"></span></div>`;
-      else h += `<div class="rq">${n}. ${esc(q[1])}　<select data-rv="${n - 1}" onchange="set('${k}',this.value)"><option value=""></option><option ${v === "○" ? "selected" : ""}>○</option><option ${v === "×" ? "selected" : ""}>×</option></select><span class="mk" id="mk${n - 1}"></span></div>`;
-    });
-  });
-  return h;
-}
-function checkReview() {
-  let n = 0, ok = 0;
-  REVIEW.forEach(({qs}) => qs.forEach(q => { const v = get("rv:" + n); let good, ans;
-    if (q[0] === "blank") { good = v && q[2].some(a => norm(v).includes(norm(a))); ans = q[3]; }
-    else if (q[0] === "choice") { good = v === String(q[3]); ans = q[2][q[3]]; }
-    else { good = v === q[2]; ans = q[2]; }
-    if (good) ok++; document.getElementById("mk" + n).textContent = good ? "○ 正解！" : "（答え：" + ans + "）"; n++; }));
-  document.getElementById("score").textContent = `${n}問中 ${ok}問 正解`;
-}
-function readsHtml() {
-  const cur = (() => { try { return JSON.parse(get("pres:reads") || "[]"); } catch (e) { return []; } })();
-  return READS.map((r, i) => `<label><input type="checkbox" ${cur.includes(i) ? "checked" : ""} onchange="toggleRead(${i},this.checked)"> ${esc(r)}</label>`).join("");
-}
-function toggleRead(i, on) {
-  let cur = []; try { cur = JSON.parse(get("pres:reads") || "[]"); } catch (e) {}
-  cur = cur.filter(x => x !== i); if (on) cur.push(i); cur.sort((a, b) => a - b); set("pres:reads", JSON.stringify(cur)); drawSlides();
+  return DATA.komas.map((m, n) => `<div class="g">${esc(komaTitle(n))}</div><ul>${(SHIRYO.komas[n].matome || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("");
 }
 /* ---------- 発表資料 ---------- */
 const PRES = [
   ["title", "タイトル（記事の見出し）", "例：コメ店頭平均価格2747円　9週連続3000円下回る"],
   ["name", "発表する人（名前・書かなくてもよい）", ""],
-  ["learn", "1　はじめに：学んだ読み方を、どう使ったか（②でえらんだ読み方は、自動でスライドに入る）", "例：とくに、書いてある理由（○）と自分の考え（△）を分けて読むようにしました。"],
-  ["src", "2　出典", "例：ANNnewsCH と 農林水産省の発表（どちらも2026年11月13日）"],
-  ["fact", "3　事実", "例：スーパーのお米5kgの平均は2,747円。1年前は4,316円で、1,569円安い。"],
-  ["bg", "4　背景（原因）", "例：○ 備蓄米が出回った（記事に書いてある）　△ お米を食べる人がへった？（自分の考え）"],
-  ["eff", "5　影響", "例：買う人にとっては助かる。農家にとっては収入がへってこまる。"],
-  ["fut", "6　将来", "例：もし豊作が続けば、まだ下がりそう。根拠は、8月の報道「今後も値下がり」。"],
-  ["how", "7　確かめ方とまとめ", "例：テレビのニュースと、元の発表をくらべて確かめました。ニュースは読みくらべると、ちがう立場が見えると思いました。"]];
-const SLIDE_HEAD = {learn: "この授業で学んだ読み方（知識の復習）", src: "出典（どこの情報？）", fact: "事実（何が起きた？）", bg: "背景（なぜ起きた？）", eff: "影響（だれに、どんな影響？）", fut: "将来（これからどうなる？）", how: "確かめ方とまとめ"};
+  ["src", "1　出典", "例：ANNnewsCH と 農林水産省の発表（どちらも2026年11月13日）"],
+  ["fact", "2　事実", "例：スーパーのお米5kgの平均は2,747円。1年前は4,316円で、1,569円安い。"],
+  ["bg", "3　背景（原因）", "例：○ 備蓄米が出回った（記事に書いてある）　△ お米を食べる人がへった？（自分の考え）"],
+  ["eff", "4　影響", "例：買う人にとっては助かる。農家にとっては収入がへってこまる。"],
+  ["fut", "5　将来", "例：もし豊作が続けば、まだ下がりそう。根拠は、8月の報道「今後も値下がり」。"],
+  ["how", "6　確かめ方とまとめ", "例：テレビのニュースと、元の発表をくらべて確かめました。ニュースは読みくらべると、ちがう立場が見えると思いました。"]];
+const SLIDE_HEAD = {src: "出典（どこの情報？）", fact: "事実（何が起きた？）", bg: "背景（なぜ起きた？）", eff: "影響（だれに、どんな影響？）", fut: "将来（これからどうなる？）", how: "確かめ方とまとめ"};
 function presPage() {
   const a = getNews();
   const opts = a.map((r, i) => `<option value="${i}">記事 ${a.length - i}：${esc(r.head || "（見出しなし）")}</option>`).join("");
   let h = `<section id="ppres" class="hide"><h2>発表資料をつくろう</h2>
 <div class="card">「新聞探求」に書いた記事から、発表スライドの下書きを作れるよ。下書きを自分のことばに直してから、「スライドで発表」や「PDFで保存」をしよう。<br>
-<small>すすめ方：① 知識の復習 → ② 使う読み方をえらぶ → ③ 記事をえらぶ → ④ 文を直す → ⑤ スライドで発表。<br>発表の順番：学んだ読み方 → 出典 → 事実 → 背景 → 影響 → 将来 → 確かめ方とまとめ</small></div>
-<div class="card"><div class="lab">① 知識の復習（第1〜8回）<button class="sbtn top" style="margin-left:8px" onclick="openShiryoAll()">📘 資料を見る</button></div>
-<div class="saved">発表の前に、これまでに学んだ読み方を確かめよう。答えを書いてから「答え合わせ」を押そう。各回の資料は、それぞれの回のページの「📘 この回の資料」で見られる。</div>
-<div class="rv">${reviewHtml()}</div><button class="go" onclick="checkReview()">答え合わせ</button><span class="score" id="score"></span></div>
-<div class="card"><div class="lab">② 発表で使う読み方をえらぶ（2〜3こ）</div><div class="saved">えらんだ読み方は、スライドの「この授業で学んだ読み方」に入る。</div>
-<div class="reads">${readsHtml()}</div></div>
-<div class="card"><div class="lab">③ 発表する記事をえらぶ</div>` +
+<small>すすめ方：① 知識の復習を読む → ② 記事をえらぶ → ③ 文を直す → ④ スライドで発表。<br>発表の順番：知識の復習（第1〜8回）→ 出典 → 事実 → 背景 → 影響 → 将来 → 確かめ方とまとめ</small></div>
+<div class="card"><div class="lab">① 知識の復習（各回で学んだこと）<button class="sbtn top" style="margin-left:8px" onclick="openShiryoAll()">📘 資料を見る</button></div>
+<div class="saved">第1〜8回で学んだことです。そのまま発表スライドの「知識の復習」に入ります（書かなくてよい）。発表では、声に出して読みながら説明しよう。</div>
+<div class="rv">${reviewHtml()}</div></div>
+<div class="card"><div class="lab">② 発表する記事をえらぶ</div>` +
     (a.length ? `<select class="line" id="presPick">${opts}</select><p><button class="go" onclick="presFromNews()">この記事から下書きをつくる</button></p>`
               : `<p>まだ記事がありません。先に「新聞探求」で記事を書こう。<button class="go" onclick="show('news')">新聞探求へ</button></p>`) +
-    `</div><div class="card"><div class="lab">④ スライドの文を直す（自分のことばで）</div>`;
+    `</div><div class="card"><div class="lab">③ スライドの文を直す（自分のことばで）</div>`;
   PRES.forEach(([f, lab, ph]) => {
     const v = get("pres:" + f);
     h += `<div class="lab">${esc(lab)}</div>` + (f === "title" || f === "name"
       ? `<input class="line" data-k="pres:${f}" placeholder="${esc(ph)}" value="${esc(v)}" oninput="set(this.dataset.k,this.value);drawSlides()">`
       : `<textarea data-k="pres:${f}" placeholder="${esc(ph)}" oninput="save(this);drawSlides()" style="min-height:70px">${esc(v)}</textarea><div class="ptext" data-p="pres:${f}">${esc(v)}</div>`);
   });
-  h += `</div><div class="card"><div class="lab">⑤ できあがり（スライド）</div>
+  h += `</div><div class="card"><div class="lab">④ できあがり（スライド）</div>
 <p><button class="go" onclick="present()">▶ スライドで発表（全画面）</button>　<button class="go" style="background:#14365F" onclick="printSlides()">PDFで保存（印刷）</button></p>
 <div class="slides" id="slidePrev"></div><p class="saved">全画面では、クリック・→キーで次へ、←キーでもどる、Escでおわる。</p></div></section>`;
   return h;
 }
 function presFromNews() {
   const a = getNews(); const r = a[+document.getElementById("presPick").value]; if (!r) return;
-  const has = PRES.some(([f]) => !["name", "learn"].includes(f) && get("pres:" + f));
+  const has = PRES.some(([f]) => f !== "name" && get("pres:" + f));
   if (has && !confirm("今の下書きを、えらんだ記事の内容で書きかえます。よいですか？")) return;
   const src = [r.src, r.date].filter(Boolean).join("（") + (r.src && r.date ? "）" : "");
   const v = {title: r.head || "", src: src + (r.url ? "\n" + r.url : ""), fact: r.fact || "", bg: r.bg || "", eff: r.eff || "", fut: r.fut || "", how: r.how || ""};
@@ -344,13 +280,15 @@ function presFromNews() {
 function slideList() {
   const v = f => get("pres:" + f);
   const list = [{title: true, h: v("title") || "（タイトル）", b: (v("name") ? "発表：" + v("name") : "") + "\nニュース探求　分析したニュースの発表"}];
-  let reads = []; try { reads = JSON.parse(v("reads") || "[]"); } catch (e) {}
-  list.push({h: SLIDE_HEAD.learn, items: reads.map(i => READS[i]), b: v("learn") || (reads.length ? "" : "（②で読み方をえらぼう）")});
+  for (let n = 0; n < DATA.komas.length; n += 2) {
+    const ks = [n, n + 1].filter(x => x < DATA.komas.length);
+    list.push({h: `知識の復習（${ks.map(x => DATA.komas[x].label).join("・")}）`, groups: ks.map(x => [komaTitle(x), SHIRYO.komas[x].matome || []]), b: ""});
+  }
   ["src", "fact", "bg", "eff", "fut", "how"].forEach(f => list.push({h: SLIDE_HEAD[f], b: v(f) || "（まだ書いていません）"}));
   return list;
 }
 function slideHtml(s, i, n) {
-  const ul = s.items && s.items.length ? `<ul>${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+  const ul = s.groups ? s.groups.map(([t, xs]) => `<div class="gt">${esc(t)}</div><ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("") : "";
   return `<div class="sl${s.title ? " title" : ""}"><div class="h">${esc(s.h)}</div><div class="b">${ul}${esc(s.b)}</div><div class="no">MIRADAS　${i + 1}/${n}</div></div>`;
 }
 function drawSlides() { const box = document.getElementById("slidePrev"); if (!box) return; const L = slideList(); box.innerHTML = L.map((s, i) => slideHtml(s, i, L.length)).join(""); }
@@ -373,7 +311,7 @@ function printSlides() {
   const w = window.open("", "_blank"); if (!w) { alert("ポップアップがブロックされました。許可してから、もう一度おしてください。"); return; }
   w.document.write(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>発表資料</title><style>${css}
 @page { size: A4 landscape; margin: 8mm; } body { background: #fff; } .sl { width: 100%; height: 180mm; aspect-ratio: auto; page-break-after: always; margin: 0 0 6mm; }
-.sl .h { font-size: 26pt; } .sl .b { font-size: 20pt; } .sl.title .h { font-size: 32pt; } .sl .no { font-size: 9pt; }</style></head>
+.sl .h { font-size: 26pt; } .sl .b { font-size: 20pt; } .sl ul { font-size: 16pt; } .sl .gt { font-size: 17pt; } .sl.title .h { font-size: 32pt; } .sl .no { font-size: 9pt; }</style></head>
 <body>${L.map((s, i) => slideHtml(s, i, L.length)).join("")}<script>window.onload = () => setTimeout(() => window.print(), 300);<\/script></body></html>`);
   w.document.close();
 }
