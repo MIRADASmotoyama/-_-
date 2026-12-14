@@ -1,0 +1,50 @@
+
+:root { --main: #1F64B5; --pale: #E3F1FB; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; color: #24303c; background: #f6f8fa; line-height: 1.7; }
+header { background: var(--main); color: #fff; padding: 14px 18px 10px; }
+header h1 { font-size: 21px; margin: 0; }
+header .sub { font-size: 13px; opacity: .92; }
+.bq { background: var(--pale); color: #1b2733; border-left: 5px solid var(--main); padding: 8px 12px; margin: 12px 0; border-radius: 6px; font-size: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 18px; background: #fff; border-bottom: 1px solid #dde3e9; position: sticky; top: 0; z-index: 5; }
+nav button { border: 1.5px solid var(--main); background: #fff; color: var(--main); border-radius: 18px; padding: 5px 12px; font-size: 14px; cursor: pointer; }
+nav button.on { background: var(--main); color: #fff; }
+nav button.news { border-color: #E8730C; color: #E8730C; font-weight: bold; }
+nav button.news.on { background: #E8730C; color: #fff; }
+.art { border-left: 5px solid #E8730C; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+input.line { width: 100%; font: inherit; font-size: 15px; border: 1.5px solid #b8c2cc; border-radius: 8px; padding: 6px 10px; background: #fffef8; }
+.lab { font-size: 13.5px; font-weight: bold; color: #1b2733; margin-top: 8px; }
+.lab small { font-weight: normal; color: #52606d; }
+.open { font-size: 13.5px; margin-left: 6px; }
+.add { font-size: 15px; background: #E8730C; color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+.del { float: right; font-size: 12.5px; border: 1px solid #c4ccd4; background: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+main { max-width: 860px; margin: 0 auto; padding: 14px 16px 60px; }
+.note { font-size: 13px; color: #52606d; background: #fff; border: 1px dashed #c4ccd4; border-radius: 8px; padding: 8px 12px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.tools button, .tools label { font-size: 13px; border: 1px solid #b8c2cc; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+h2 { font-size: 19px; color: var(--main); border-bottom: 3px solid var(--main); padding-bottom: 4px; margin: 18px 0 10px; }
+.card { background: #fff; border: 1px solid #dde3e9; border-radius: 10px; padding: 12px 14px; margin: 12px 0; break-inside: avoid; }
+.card h3 { font-size: 15.5px; margin: 0 0 4px; color: #1b2733; }
+.t { display: inline-block; font-size: 12px; background: var(--pale); color: var(--main); border-radius: 10px; padding: 0 8px; margin-left: 6px; font-weight: normal; }
+.q { font-weight: bold; background: var(--pale); border-radius: 6px; padding: 6px 10px; margin: 6px 0; }
+.what { font-size: 14px; color: var(--main); font-weight: bold; margin-top: 6px; }
+ul, ol { margin: 4px 0 6px; padding-left: 22px; font-size: 14.5px; }
+.opts label { display: block; font-size: 15px; padding: 3px 0; }
+textarea { width: 100%; min-height: 84px; font: inherit; font-size: 15.5px; border: 1.5px solid #b8c2cc; border-radius: 8px; padding: 8px 10px; resize: vertical; background: #fffef8; }
+textarea:focus { outline: none; border-color: var(--main); }
+details { font-size: 13.5px; color: #52606d; margin-top: 4px; }
+summary { cursor: pointer; }
+img.fig { width: 100%; border: 1px solid #dde3e9; border-radius: 6px; margin: 6px 0; }
+.first { font-size: 13.5px; background: #f1f4f7; border-radius: 6px; padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; }
+.ptext { display: none; white-space: pre-wrap; border: 1px solid #999; min-height: 60px; padding: 6px; font-size: 13px; }
+footer { font-size: 12px; color: #6b7785; text-align: center; padding: 20px; }
+@media print {
+  nav, .tools, .note, details, footer, .add, .del { display: none !important; }
+  body { background: #fff; }
+  .card { border: 1px solid #999; }
+  textarea, input.line { display: none; }
+  .ptext { display: block; }
+  section.hide { display: none; }
+}

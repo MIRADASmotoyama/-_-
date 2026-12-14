@@ -12,7 +12,7 @@ header h1 { font-size: 20px; margin: 0; color: var(--navy); }
 header .sub { font-size: 13px; color: #52606d; }
 header img { height: 24px; }
 .lv { background: var(--main); color: #fff; border-radius: 10px; padding: 0 9px; font-size: 12px; margin-left: 6px; vertical-align: middle; }
-main { max-width: 860px; margin: 0 auto; padding: 12px 16px 60px; }
+main { max-width: 860px; margin: 0 auto; padding: 12px 16px 90px; }
 .who { display: flex; flex-wrap: wrap; gap: 10px; background: #fff; border: 1px solid #dde3e9; border-radius: 10px; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
 .who input { font: inherit; border: 1.5px solid #b8c2cc; border-radius: 6px; padding: 3px 8px; width: 12em; }
 .note { font-size: 13px; color: #52606d; background: #fff; border: 1px dashed #c4ccd4; border-radius: 8px; padding: 8px 12px; }
@@ -46,9 +46,13 @@ td select { font: inherit; font-size: 16px; }
 .first { font-size: 14px; background: #f1f4f7; border-radius: 6px; padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; }
 .src { font-size: 12px; color: #6b7785; }
 .ptext { display: none; white-space: pre-wrap; border: 1px solid #999; min-height: 50px; padding: 6px; font-size: 13px; }
+#dock { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 20; }
+#dock button { font-size: 13.5px; border: 0; border-radius: 18px; padding: 7px 13px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+#dock .sv { background: var(--main); color: #fff; } #dock .pr { background: #fff; color: var(--navy); }
+#toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 14px; display: none; z-index: 30; }
 footer { font-size: 12px; color: #6b7785; text-align: center; padding: 20px; }
 @media print {
-  .tools, .note, .ansbtn, footer { display: none !important; }
+  .tools, .note, .ansbtn, footer, #dock, #toast { display: none !important; }
   body { background: #fff; } .card { border: 1px solid #999; }
   textarea { display: none; } .ptext { display: block; }
   h2 { page-break-after: avoid; }
@@ -63,6 +67,7 @@ footer { font-size: 12px; color: #6b7785; text-align: center; padding: 20px; }
 <div class="note">書いた内容は、この端末のブラウザの中にだけ保存されます（インターネットには送られません）。
 ちがう端末で続けるときは「ファイルに保存」→「ファイルから読みこむ」を使ってください。</div>
 <div class="tools">
+<button onclick="saveNow()">💾 保存する</button>
 <button onclick="window.print()">印刷・PDFで保存</button>
 <button onclick="saveFile()">ファイルに保存</button>
 <label>ファイルから読みこむ<input type="file" accept=".json" style="display:none" onchange="loadFile(this)"></label>
@@ -167,6 +172,8 @@ footer { font-size: 12px; color: #6b7785; text-align: center; padding: 20px; }
 <div class="sec">次の回までのふしぎ</div>
 <textarea data-k="r3" placeholder="好きなものは、どんな人の仕事で届いている？" style="min-height:50px"></textarea></div>
 </main>
+<div id="dock"><button class="sv" onclick="saveNow()">💾 保存する</button><button class="pr" onclick="window.print()">🖨 印刷</button></div>
+<div id="toast"></div>
 <footer>MIRADAS　キャリア・未来設計　第1回ワークシート</footer>
 <script>
 const KEY = "miradas-ws:career1_k01:";
@@ -189,6 +196,11 @@ function load() {
     g.querySelectorAll("input").forEach(r => { r.checked = r.value === v; r.addEventListener("change", () => set(k, r.value)); });
   });
   firstBq();
+}
+function saveNow() {
+  document.querySelectorAll("[data-k]").forEach(el => set(el.dataset.k, el.type === "checkbox" ? (el.checked ? "1" : "") : el.value));
+  const t = document.getElementById("toast"); t.textContent = "保存しました（この端末の中）"; t.style.display = "block";
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2200);
 }
 function check(id) { document.getElementById(id).classList.add("show"); }
 function checkOx() {

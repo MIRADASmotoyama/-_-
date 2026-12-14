@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ニュース探求　オンラインワークシート</title>
+<style>
+:root { --main: #1F64B5; --pale: #E3F1FB; --navy: #14365F; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; color: #24303c; background: #f6f8fa; line-height: 1.7; }
+header { background: var(--main); color: #fff; padding: 12px 18px 8px; }
+header h1 { font-size: 20px; margin: 0; }
+header .sub { font-size: 13px; opacity: .92; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; background: #fff; border-bottom: 1px solid #dde3e9; position: sticky; top: 0; z-index: 5; }
+nav button { border: 1.5px solid var(--main); background: #fff; color: var(--main); border-radius: 18px; padding: 4px 11px; font-size: 14px; cursor: pointer; }
+nav button.on { background: var(--main); color: #fff; }
+nav button.ex { border-color: var(--navy); color: var(--navy); font-weight: bold; }
+nav button.ex.on { background: var(--navy); color: #fff; }
+main { max-width: 860px; margin: 0 auto; padding: 10px 16px 90px; }
+h2 { font-size: 19px; color: var(--main); border-bottom: 3px solid var(--main); padding-bottom: 4px; margin: 14px 0 10px; }
+.bq { background: var(--pale); color: #1b2733; border-left: 5px solid var(--main); padding: 8px 12px; margin: 10px 0; border-radius: 6px; font-size: 14.5px; }
+.note { font-size: 13.5px; color: #3d4a57; background: #fff; border: 1px dashed #c4ccd4; border-radius: 8px; padding: 8px 12px; }
+.note ol { margin: 4px 0; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.tools button, .tools label { font-size: 13.5px; border: 1px solid #b8c2cc; background: #fff; border-radius: 6px; padding: 6px 11px; cursor: pointer; }
+.go { font-size: 15px; background: var(--main); color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+.card { background: #fff; border: 1px solid #dde3e9; border-radius: 10px; padding: 12px 14px; margin: 12px 0; break-inside: avoid; }
+.card h3 { font-size: 15.5px; margin: 0 0 4px; color: #1b2733; }
+.t { display: inline-block; font-size: 12px; background: var(--pale); color: var(--main); border-radius: 10px; padding: 0 8px; margin-left: 6px; font-weight: normal; }
+.q { font-weight: bold; background: var(--pale); border-radius: 6px; padding: 6px 10px; margin: 6px 0; }
+.what { font-size: 14px; color: var(--main); font-weight: bold; margin-top: 6px; }
+ul, ol { margin: 4px 0 6px; padding-left: 22px; font-size: 14.5px; }
+.opts label { display: block; font-size: 15px; padding: 3px 0; }
+textarea { width: 100%; min-height: 84px; font: inherit; font-size: 15.5px; border: 1.5px solid #b8c2cc; border-radius: 8px; padding: 8px 10px; resize: vertical; background: #fffef8; }
+input.line, select.line { width: 100%; font: inherit; font-size: 15px; border: 1.5px solid #b8c2cc; border-radius: 8px; padding: 6px 10px; background: #fffef8; }
+textarea:focus, input.line:focus { outline: none; border-color: var(--main); }
+details { font-size: 13.5px; color: #52606d; margin-top: 4px; }
+summary { cursor: pointer; }
+img.fig { width: 100%; border: 1px solid #dde3e9; border-radius: 6px; margin: 6px 0; }
+.first { font-size: 13.5px; background: #f1f4f7; border-radius: 6px; padding: 6px 10px; margin: 6px 0; white-space: pre-wrap; }
+.ptext { display: none; white-space: pre-wrap; border: 1px solid #999; min-height: 50px; padding: 6px; font-size: 13px; }
+.sbtn { float: right; font-size: 12.5px; border: 1.5px solid var(--navy); color: var(--navy); background: #fff; border-radius: 14px; padding: 1px 10px; cursor: pointer; margin-left: 6px; }
+.sbtn.top { float: none; margin: 0 0 4px; font-size: 13.5px; padding: 3px 12px; }
+.art { border-left: 5px solid var(--navy); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 600px) { .row2 { grid-template-columns: 1fr; } }
+.lab { font-size: 13.5px; font-weight: bold; color: #1b2733; margin-top: 8px; }
+.lab small { font-weight: normal; color: #52606d; }
+.open { font-size: 13.5px; margin-left: 6px; }
+.add { font-size: 15px; background: var(--navy); color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+.del { float: right; font-size: 12.5px; border: 1px solid #c4ccd4; background: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+/* 右下の小さなボタン（じゃまにならない） */
+#dock { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 20; }
+#dock button { font-size: 13.5px; border: 0; border-radius: 18px; padding: 7px 13px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+#dock .sv { background: var(--main); color: #fff; }
+#dock .pr { background: #fff; color: var(--navy); }
+#toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 14px; display: none; z-index: 30; }
+.saved { font-size: 12.5px; color: #52606d; }
+/* 資料 */
+#modal { position: fixed; inset: 0; background: rgba(20,30,40,.45); display: none; z-index: 40; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 30px 12px; }
+#modal .box { background: #fff; max-width: 720px; width: 100%; border-radius: 12px; padding: 16px 18px; }
+#modal h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+#modal table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 6px; }
+#modal th, #modal td { border: 1px solid #c9d4df; padding: 5px 7px; text-align: left; vertical-align: top; }
+#modal th { background: var(--pale); }
+#modal .pt { margin: 5px 0; } #modal .pt b { color: var(--navy); }
+#modal .close { float: right; font-size: 14px; border: 1px solid #b8c2cc; background: #fff; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+/* 発表資料 */
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 640px) { .slides { grid-template-columns: 1fr; } }
+.sl { aspect-ratio: 16/9; background: #fff; border: 1px solid #c9d4df; border-top: 8px solid var(--main); border-radius: 6px; padding: 4% 5%; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.sl .h { font-weight: bold; color: var(--navy); font-size: 15px; border-bottom: 2px solid var(--pale); margin-bottom: 4%; }
+.sl .b { font-size: 13px; white-space: pre-wrap; flex: 1; overflow: hidden; }
+.sl .no { position: absolute; right: 3%; bottom: 2%; font-size: 10px; color: #8794a1; }
+.sl.title { justify-content: center; text-align: center; }
+.sl.title .h { border: 0; font-size: 18px; }
+#show { position: fixed; inset: 0; background: #1b2733; display: none; z-index: 50; align-items: center; justify-content: center; }
+#show .sl { width: min(96vw, calc(96vh * 16 / 9)); border-top-width: 14px; }
+#show .sl .h { font-size: clamp(18px, 3.6vw, 44px); }
+#show .sl .b { font-size: clamp(14px, 2.6vw, 32px); }
+#show .sl.title .h { font-size: clamp(22px, 4.4vw, 56px); }
+#show .sl .no { font-size: 14px; }
+#show .nav2 { position: fixed; bottom: 10px; left: 0; right: 0; text-align: center; }
+#show .nav2 button { font-size: 15px; margin: 0 6px; padding: 6px 14px; border-radius: 8px; border: 0; cursor: pointer; }
+footer { font-size: 12px; color: #6b7785; text-align: center; padding: 20px; }
+@media print {
+  nav, .tools, details, footer, .add, .del, #dock, .sbtn, .go, #toast { display: none !important; }
+  body { background: #fff; }
+  .card { border: 1px solid #999; }
+  textarea, input.line, select.line { display: none; }
+  .ptext { display: block; }
+  section.hide { display: none; }
+}
+</style></head>
+<body>
+<header><h1>ニュース探求　オンラインワークシート</h1><div class="sub">MIRADAS　初級（小学4〜6年生）・全8回</div></header>
+<nav id="nav"></nav>
+<main><div id="pages"></div></main>
+<footer>MIRADAS　ニュース探求 オンラインワークシート</footer>
+<div id="dock"><button class="sv" onclick="saveNow()">💾 保存する</button><button class="pr" onclick="window.print()">🖨 印刷</button></div>
+<div id="toast"></div>
+<div id="modal" onclick="if(event.target.id==='modal')closeShiryo()"><div class="box" id="mbox"></div></div>
+<div id="show" onclick="if(event.target.id==='show')step(1)"></div>
+<script>
+const DATA = __DATA__;
+const SHIRYO = __SHIRYO__;
+const KEY = "miradas-ws:" + DATA.id + ":";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const get = k => localStorage.getItem(KEY + k) || "";
+const set = (k, v) => localStorage.setItem(KEY + k, v);
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2200); }
+function savedLabel() { const v = get("_savedAt"); document.querySelectorAll(".savedAt").forEach(e => e.textContent = v ? "最後に保存：" + v : "まだ保存していません"); }
+function saveNow() {
+  document.querySelectorAll("textarea[data-k]").forEach(el => set(el.dataset.k, el.value));
+  const d = new Date(); set("_savedAt", `${d.getMonth() + 1}月${d.getDate()}日 ${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`);
+  savedLabel(); toast("保存しました（この端末の中）");
+}
+function field(k, ph, init) {
+  const v = get(k) || init || "";
+  return `<textarea data-k="${k}" placeholder="${esc(ph || "")}" oninput="save(this)">${esc(v)}</textarea><div class="ptext" data-p="${k}">${esc(v)}</div>`;
+}
+function save(el) { set(el.dataset.k, el.value); const p = document.querySelector(`[data-p="${el.dataset.k}"]`); if (p) p.textContent = el.value; }
+function hints(list, title) { return list && list.length ? `<details><summary>${title}</summary><ul>${list.map(h => `<li>${esc(h)}</li>`).join("")}</ul></details>` : ""; }
+const HARD = /穴うめ|共通演習|資料から|さがそう|比較|元の発表|理由|探究|準備|整理|おさらい/;
+function needShiryo(it) { return ["work", "quiz"].includes(it.kind) || (it.kind === "image" && HARD.test(it.head)); }
+function card(n, it) {
+  const k = n + ":" + it.id;
+  const sb = needShiryo(it) ? `<button class="sbtn" onclick="openShiryo(${n})">📘 資料を見る</button>` : "";
+  let h = `<div class="card">${sb}<h3>${esc(it.head)}<span class="t">${esc(it.t || "")}</span></h3>`;
+  if (it.question) h += `<div class="q">${esc(it.question)}</div>`;
+  if (it.sub && it.sub.length) h += `<ul>${it.sub.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
+  if (it.qs) h += `<ol>${it.qs.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  if (it.lead) h += `<div>${esc(it.lead)}</div>`;
+  if (it.img) h += `<img class="fig" src="${it.img}" alt="穴うめの図">`;
+  if (it.steps && it.steps.length) h += `<ol>${it.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  if (it.options) {
+    const cur = get(k + ":opt");
+    h += `<div class="opts">${it.options.map((o, j) => `<label><input type="radio" name="${k}" ${cur == j ? "checked" : ""} onchange="set('${k}:opt','${j}')"> ${esc(o)}</label>`).join("")}</div>`;
+  }
+  if (it.prompts) h += `<ul>${it.prompts.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
+  if (it.kind === "reflect") {
+    const first = DATA.komas[n].first ? get(n + ":" + DATA.komas[n].first) : "";
+    if (first) h += `<div class="first">さいしょに書いた考え：${esc(first)}</div>`;
+    if (n == DATA.komas.length - 1 && DATA.komas[0].first) {
+      const f1 = get("0:" + DATA.komas[0].first); if (f1) h += `<div class="first">第1回のさいしょの考え：${esc(f1)}</div>`;
+    }
+    if (it.questions) h += `<ol>${it.questions.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  }
+  h += `<div class="what">書くこと：${esc(it.what || "")}${it.min ? `（${it.min}分）` : ""}</div>`;
+  h += field(k, it.starter || it.placeholder, it.template);
+  h += hints(it.hints, "ヒント") + hints(it.stuck, "書けないときは");
+  return h + "</div>";
+}
+/* ---------- 資料 ---------- */
+function openShiryo(n) {
+  const s = SHIRYO.komas[n]; if (!s) return;
+  let h = `<button class="close" onclick="closeShiryo()">とじる ✕</button><h3>📘 ${esc(s.title)}</h3>`;
+  h += s.points.map(([a, b]) => `<div class="pt"><b>${esc(a)}</b>：${esc(b)}</div>`).join("");
+  if (s.data && s.data.length) h += `<table><tr><th>本物の資料の数字・内容</th><th style="width:36%">出典</th></tr>${s.data.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table>`;
+  h += `<p style="font-size:12.5px;color:#52606d">授業で使った資料のまとめです。予想の問題は、資料を見る前に自分の考えを書こう。</p>`;
+  document.getElementById("mbox").innerHTML = h; document.getElementById("modal").style.display = "flex";
+}
+function closeShiryo() { document.getElementById("modal").style.display = "none"; }
+/* ---------- はじめに ---------- */
+function introPage() {
+  return `<section id="pintro" class="hide"><h2>はじめに</h2>
+<div class="bq"><b>BIG QUESTION</b>　ニュースをどう読めば、起きたこととこれからを自分の言葉で説明できる？</div>
+<div class="note"><b>使い方</b><ol>
+<li>上のボタンで「第1回〜第8回」をえらんで、書くところに書こう。</li>
+<li>むずかしいときは「📘 資料を見る」で、授業の資料を見られる。</li>
+<li>書いた内容は、この端末のブラウザの中にだけ保存される（インターネットには送られない）。右下の「💾 保存する」でいつでも保存できる。</li>
+<li>気になった記事は「新聞探求」に書きためよう。「発表資料」で、その記事から発表スライドを作れる。</li>
+<li>ちがう端末で続けるときは「ファイルに保存」→「ファイルから読みこむ」を使う。</li></ol></div>
+<div class="tools">
+<button onclick="saveNow()">💾 保存する</button>
+<button onclick="saveFile()">ファイルに保存（全部）</button>
+<label>ファイルから読みこむ<input type="file" accept=".json" style="display:none" onchange="loadFile(this)"></label>
+<button onclick="clearAllData()">全部消す</button>
+</div><div class="saved savedAt"></div>
+<p><button class="go" onclick="show(0)">第1回からはじめる →</button></p></section>`;
+}
+/* ---------- 新聞探求 ---------- */
+const NEWS_FIELDS = [
+  ["fact", "事実", "いつ・どこで・だれが・何をした？ 数字は単位も書く", "例：＿＿月＿＿日、＿＿が＿＿を発表した。＿＿は＿＿円（1年前は＿＿円）"],
+  ["bg", "背景", "なぜ起きた？ 記事に書いてある理由（○）と、自分の考え（△）を分ける", "例：○＿＿と書いてある。△＿＿だからだと思う"],
+  ["eff", "影響", "だれに、どんな影響がある？ 2つの立場で考える", "例：＿＿にとっては＿＿。＿＿にとっては＿＿"],
+  ["fut", "将来", "これからどうなりそう？ 「もし〜なら」と、そう考えた根拠", "例：もし＿＿なら、＿＿になりそう。根拠は＿＿"]];
+const getNews = () => { try { return JSON.parse(get("news") || "[]"); } catch (e) { return []; } };
+const setNews = a => set("news", JSON.stringify(a));
+const safeUrl = u => /^https?:\/\/\S+$/i.test((u || "").trim()) ? u.trim() : "";
+function newsEdit(i, f, el) {
+  const a = getNews(); a[i][f] = el.value; setNews(a);
+  const p = document.querySelector(`[data-np="${i}:${f}"]`); if (p) p.textContent = el.value;
+  if (f === "url") { const o = document.getElementById("open" + i); const u = safeUrl(el.value); o.style.display = u ? "" : "none"; o.href = u || "#"; }
+}
+function newsAdd() { const a = getNews(); a.unshift({date: "", src: "", head: "", url: "", fact: "", bg: "", eff: "", fut: "", how: ""}); setNews(a); renderNews(); }
+function newsDel(i) { if (!confirm("この記事のメモを消します。よいですか？")) return; const a = getNews(); a.splice(i, 1); setNews(a); renderNews(); }
+function nline(i, f, ph, v, type) {
+  return `<input class="line" type="${type || "text"}" placeholder="${esc(ph)}" value="${esc(v || "")}" oninput="newsEdit(${i},'${f}',this)"><div class="ptext" data-np="${i}:${f}">${esc(v || "")}</div>`;
+}
+function renderNews() {
+  const a = getNews(); const box = document.getElementById("newsList");
+  box.innerHTML = a.length ? a.map((r, i) => {
+    const u = safeUrl(r.url);
+    let h = `<div class="card art"><button class="del" onclick="newsDel(${i})">消す</button><h3>記事 ${a.length - i}</h3>`;
+    h += `<div class="row2"><div><div class="lab">日付</div>${nline(i, "date", "例：2026年11月13日", r.date)}</div>`;
+    h += `<div><div class="lab">新聞・サイト名</div>${nline(i, "src", "例：ミラダス新聞／ANNnewsCH／農林水産省", r.src)}</div></div>`;
+    h += `<div class="lab">見出し</div>${nline(i, "head", "記事の見出しをそのまま書く", r.head)}`;
+    h += `<div class="lab">リンク（URL）<a id="open${i}" class="open" target="_blank" rel="noopener noreferrer" href="${esc(u || "#")}" style="${u ? "" : "display:none"}">ひらく ↗</a></div>${nline(i, "url", "https://〜（紙の新聞なら空けてよい）", r.url, "url")}`;
+    NEWS_FIELDS.forEach(([f, lab, help, ph]) => {
+      h += `<div class="lab">${lab}　<small>${esc(help)}</small></div><textarea placeholder="${esc(ph)}" oninput="newsEdit(${i},'${f}',this)">${esc(r[f] || "")}</textarea><div class="ptext" data-np="${i}:${f}">${esc(r[f] || "")}</div>`;
+    });
+    h += `<div class="lab">確かめ方　<small>何と何をくらべて確かめた？（元の発表・別の記事など）</small></div>${nline(i, "how", "例：ニュースと、元の発表（農林水産省）をくらべた", r.how)}`;
+    return h + "</div>";
+  }).join("") : `<div class="card">まだ記事がありません。「＋ 記事を追加」を押して、気になった記事を1つ書こう。</div>`;
+}
+function newsPage() {
+  return `<section id="pnews" class="hide"><h2>新聞探求ノート</h2>
+<div class="card">気になった記事を見つけたら、1つずつ書きためよう。<b>事実 → 背景 → 影響 → 将来</b> の順に考えると、ニュースを自分の言葉で説明できるようになるよ。
+見出しはそのまま書き写し、リンク（URL）があれば貼っておくと、あとで読み直せる。<br><small>個人の名前や住所など、書かなくてよいことは書かない。</small></div>
+<button class="add" onclick="newsAdd()">＋ 記事を追加</button><div id="newsList"></div></section>`;
+}
+/* ---------- 発表資料 ---------- */
+const PRES = [
+  ["title", "タイトル（記事の見出し）", "例：コメ店頭平均価格2747円　9週連続3000円下回る"],
+  ["name", "発表する人（名前・書かなくてもよい）", ""],
+  ["learn", "1　はじめに：この授業で身につけた読み方", "例：わたしが身につけた読み方は、書いてある理由（○）と自分の考え（△）を分けることです。"],
+  ["src", "2　出典", "例：ANNnewsCH と 農林水産省の発表（どちらも2026年11月13日）"],
+  ["fact", "3　事実", "例：スーパーのお米5kgの平均は2,747円。1年前は4,316円で、1,569円安い。"],
+  ["bg", "4　背景（原因）", "例：○ 備蓄米が出回った（記事に書いてある）　△ お米を食べる人がへった？（自分の考え）"],
+  ["eff", "5　影響", "例：買う人にとっては助かる。農家にとっては収入がへってこまる。"],
+  ["fut", "6　将来", "例：もし豊作が続けば、まだ下がりそう。根拠は、8月の報道「今後も値下がり」。"],
+  ["how", "7　確かめ方とまとめ", "例：テレビのニュースと、元の発表をくらべて確かめました。ニュースは読みくらべると、ちがう立場が見えると思いました。"]];
+const SLIDE_HEAD = {learn: "この授業で身につけた読み方", src: "出典（どこの情報？）", fact: "事実（何が起きた？）", bg: "背景（なぜ起きた？）", eff: "影響（だれに、どんな影響？）", fut: "将来（これからどうなる？）", how: "確かめ方とまとめ"};
+function presPage() {
+  const a = getNews();
+  const opts = a.map((r, i) => `<option value="${i}">記事 ${a.length - i}：${esc(r.head || "（見出しなし）")}</option>`).join("");
+  let h = `<section id="ppres" class="hide"><h2>発表資料をつくろう</h2>
+<div class="card">「新聞探求」に書いた記事から、発表スライドの下書きを作れるよ。下書きを自分のことばに直してから、「スライドで発表」や「PDFで保存」をしよう。<br>
+<small>発表の順番：はじめに（学んだ読み方）→ 出典 → 事実 → 背景 → 影響 → 将来 → 確かめ方とまとめ</small></div>
+<div class="card"><div class="lab">① 発表する記事をえらぶ</div>` +
+    (a.length ? `<select class="line" id="presPick">${opts}</select><p><button class="go" onclick="presFromNews()">この記事から下書きをつくる</button></p>`
+              : `<p>まだ記事がありません。先に「新聞探求」で記事を書こう。<button class="go" onclick="show('news')">新聞探求へ</button></p>`) +
+    `</div><div class="card"><div class="lab">② スライドの文を直す（自分のことばで）</div>`;
+  PRES.forEach(([f, lab, ph]) => {
+    const v = get("pres:" + f);
+    h += `<div class="lab">${esc(lab)}</div>` + (f === "title" || f === "name"
+      ? `<input class="line" data-k="pres:${f}" placeholder="${esc(ph)}" value="${esc(v)}" oninput="set(this.dataset.k,this.value);drawSlides()">`
+      : `<textarea data-k="pres:${f}" placeholder="${esc(ph)}" oninput="save(this);drawSlides()" style="min-height:70px">${esc(v)}</textarea><div class="ptext" data-p="pres:${f}">${esc(v)}</div>`);
+  });
+  h += `</div><div class="card"><div class="lab">③ できあがり（スライド）</div>
+<p><button class="go" onclick="present()">▶ スライドで発表（全画面）</button>　<button class="go" style="background:#14365F" onclick="printSlides()">PDFで保存（印刷）</button></p>
+<div class="slides" id="slidePrev"></div><p class="saved">全画面では、クリック・→キーで次へ、←キーでもどる、Escでおわる。</p></div></section>`;
+  return h;
+}
+function presFromNews() {
+  const a = getNews(); const r = a[+document.getElementById("presPick").value]; if (!r) return;
+  const has = PRES.some(([f]) => f !== "name" && get("pres:" + f));
+  if (has && !confirm("今の下書きを、えらんだ記事の内容で書きかえます。よいですか？")) return;
+  const src = [r.src, r.date].filter(Boolean).join("（") + (r.src && r.date ? "）" : "");
+  const v = {title: r.head || "", src: src + (r.url ? "\n" + r.url : ""), fact: r.fact || "", bg: r.bg || "", eff: r.eff || "", fut: r.fut || "", how: r.how || ""};
+  Object.entries(v).forEach(([f, x]) => set("pres:" + f, x));
+  render(); show("pres"); toast("下書きをつくりました。自分のことばに直そう");
+}
+function slideList() {
+  const v = f => get("pres:" + f);
+  const list = [{title: true, h: v("title") || "（タイトル）", b: (v("name") ? "発表：" + v("name") : "") + "\nニュース探求　分析したニュースの発表"}];
+  ["learn", "src", "fact", "bg", "eff", "fut", "how"].forEach(f => list.push({h: SLIDE_HEAD[f], b: v(f) || "（まだ書いていません）"}));
+  return list;
+}
+function slideHtml(s, i, n) {
+  return `<div class="sl${s.title ? " title" : ""}"><div class="h">${esc(s.h)}</div><div class="b">${esc(s.b)}</div><div class="no">MIRADAS　${i + 1}/${n}</div></div>`;
+}
+function drawSlides() { const box = document.getElementById("slidePrev"); if (!box) return; const L = slideList(); box.innerHTML = L.map((s, i) => slideHtml(s, i, L.length)).join(""); }
+let SI = 0;
+function present() { SI = 0; const el = document.getElementById("show"); el.style.display = "flex"; drawShow(); if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
+function drawShow() {
+  const L = slideList(); SI = Math.max(0, Math.min(SI, L.length - 1));
+  document.getElementById("show").innerHTML = slideHtml(L[SI], SI, L.length) +
+    `<div class="nav2"><button onclick="event.stopPropagation();step(-1)">← もどる</button><button onclick="event.stopPropagation();step(1)">次へ →</button><button onclick="event.stopPropagation();endShow()">おわる</button></div>`;
+}
+function step(d) { const L = slideList(); if (SI + d >= L.length) { endShow(); return; } SI += d; drawShow(); }
+function endShow() { document.getElementById("show").style.display = "none"; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+document.addEventListener("keydown", e => {
+  if (document.getElementById("show").style.display === "flex") {
+    if (e.key === "ArrowRight" || e.key === " ") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "Escape") endShow();
+  } else if (e.key === "Escape") closeShiryo();
+});
+function printSlides() {
+  const L = slideList(); const css = document.querySelector("style").textContent;
+  const w = window.open("", "_blank"); if (!w) { alert("ポップアップがブロックされました。許可してから、もう一度おしてください。"); return; }
+  w.document.write(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>発表資料</title><style>${css}
+@page { size: A4 landscape; margin: 8mm; } body { background: #fff; } .sl { width: 100%; height: 180mm; aspect-ratio: auto; page-break-after: always; margin: 0 0 6mm; }
+.sl .h { font-size: 26pt; } .sl .b { font-size: 20pt; } .sl.title .h { font-size: 32pt; } .sl .no { font-size: 9pt; }</style></head>
+<body>${L.map((s, i) => slideHtml(s, i, L.length)).join("")}<script>window.onload = () => setTimeout(() => window.print(), 300);<\/script></body></html>`);
+  w.document.close();
+}
+/* ---------- 画面 ---------- */
+function render() {
+  const nav = document.getElementById("nav"), pages = document.getElementById("pages");
+  nav.innerHTML = `<button class="ex" onclick="show('intro')" id="bintro">はじめに</button>`
+    + DATA.komas.map((m, n) => `<button onclick="show(${n})" id="b${n}">${esc(m.label)}</button>`).join("")
+    + `<button class="ex" onclick="show('news')" id="bnews">新聞探求</button><button class="ex" onclick="show('pres')" id="bpres">発表資料</button>`;
+  pages.innerHTML = introPage()
+    + DATA.komas.map((m, n) => `<section id="p${n}" class="hide"><h2>${esc(m.label)}　${esc(m.title)}</h2>
+<button class="sbtn top" onclick="openShiryo(${n})">📘 この回の資料</button>${m.items.map(it => card(n, it)).join("")}</section>`).join("")
+    + newsPage() + presPage();
+  renderNews(); drawSlides(); savedLabel();
+  const last = localStorage.getItem(KEY + "last") || "intro";
+  show(["intro", "news", "pres"].includes(last) ? last : Math.min(+last || 0, DATA.komas.length - 1));
+}
+function show(n) {
+  if (n === "pres") { const p = document.getElementById("ppres"); if (p) { p.outerHTML = presPage(); drawSlides(); } }
+  const ids = ["intro"].concat(DATA.komas.map((m, j) => String(j))).concat(["news", "pres"]);
+  ids.forEach(j => { const on = j === String(n); const sec = document.getElementById("p" + j);
+    sec.style.display = on ? "" : "none"; sec.classList.toggle("hide", !on); document.getElementById("b" + j).classList.toggle("on", on); });
+  localStorage.setItem(KEY + "last", n); window.scrollTo(0, 0); window.cur = n;
+}
+function saveFile() {
+  saveNow();
+  const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(KEY)) o[k.slice(KEY.length)] = localStorage.getItem(k); }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({course: DATA.id, data: o}, null, 1)], {type: "application/json"}));
+  a.download = DATA.id + "_ワークシート.json"; a.click();
+}
+function loadFile(inp) {
+  const f = inp.files[0]; if (!f) return; const r = new FileReader();
+  r.onload = () => { try { const j = JSON.parse(r.result); if (j.course !== DATA.id) { alert("このワークシートのファイルではありません"); return; }
+    Object.entries(j.data).forEach(([k, v]) => set(k, v)); render(); toast("読みこみました"); } catch (e) { alert("読みこめませんでした"); } };
+  r.readAsText(f);
+}
+function clearAllData() {
+  if (!confirm("このワークシートに書いた内容を、全部消します。よいですか？（元にもどせません）")) return;
+  Object.keys(localStorage).filter(k => k.startsWith(KEY)).forEach(k => localStorage.removeItem(k)); render(); show("intro");
+}
+render();
+</script>
+</body></html>
