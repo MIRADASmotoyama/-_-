@@ -271,7 +271,7 @@ function renderPaper() {
   el.innerHTML = list.map((is, k) => `
     <div class="card issue">
       <h3>${k === 0 ? '<span class="tag">最新号</span>' : ""}${is.no ? "第" + esc(is.no) + "号　" : ""}${esc(is.title || "MIRADAS新聞")}</h3>
-      <div class="muted">発行日：${esc(is.date || "")}　${link(is.pdf || is.url, "紙面を開く")}</div>
+      <div class="muted">発行日：${esc(is.date || "")}　${/^papers\/[A-Za-z0-9._-]+\.pdf$/i.test(is.pdf || "") ? `<a href="${esc(is.pdf)}" target="_blank" rel="noopener">紙面（PDF）を開く</a>` : link(is.pdf || is.url, "紙面を開く")}</div>
       ${(is.articles || []).map((a, j) => `
         <div class="art">
           <b>${esc(a.title)}</b> ${(a.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}

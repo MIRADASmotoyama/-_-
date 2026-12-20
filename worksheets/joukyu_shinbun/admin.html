@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>【講師用】MIRADAS新聞 登録ツール</title>
+<style>
+:root { --main: #18695A; --pale: #E8F2EE; --dark: #0F3F36; --line: #d5dfdb; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; color: #22302c; background: #f5f8f7; line-height: 1.7; }
+header { background: var(--dark); color: #fff; padding: 12px 18px; }
+header h1 { font-size: 19px; margin: 0; } header .sub { font-size: 12.5px; opacity: .9; }
+main { max-width: 860px; margin: 0 auto; padding: 10px 16px 60px; }
+h2 { font-size: 18px; color: var(--main); border-bottom: 3px solid var(--main); padding-bottom: 4px; margin: 16px 0 10px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+.lab { font-size: 14px; font-weight: bold; margin-top: 8px; color: var(--dark); } .lab small { font-weight: normal; color: #5a6864; }
+input.line, textarea { width: 100%; font: inherit; font-size: 15px; border: 1.5px solid #b9c6c1; border-radius: 8px; padding: 6px 10px; background: #fffef8; }
+textarea { min-height: 70px; resize: vertical; }
+textarea.code { font-family: Consolas, Menlo, monospace; font-size: 12.5px; min-height: 220px; background: #f7f9f8; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 12px; } .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+@media (max-width: 640px) { .g3, .g2 { grid-template-columns: 1fr; } }
+.btn { font: inherit; font-size: 14.5px; border: 1.5px solid var(--main); background: #fff; color: var(--main); border-radius: 8px; padding: 6px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.go { background: var(--main); color: #fff; } .btn.sm { font-size: 13px; padding: 3px 10px; } .btn.gray { border-color: #b9c6c1; color: #44524e; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.art { border: 1px dashed #b9c6c1; border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: #fbfdfc; }
+.muted { color: #5a6864; font-size: 13.5px; }
+.bq { background: var(--pale); border-left: 5px solid var(--main); padding: 8px 12px; border-radius: 6px; font-size: 14.5px; }
+.warn { background: #fff8e6; border-left: 5px solid #b98a1d; padding: 8px 12px; border-radius: 6px; font-size: 14px; margin: 8px 0; }
+ol { padding-left: 22px; margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; } th { background: var(--pale); }
+#toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 14px; display: none; }
+</style></head>
+<body>
+<header><h1>【講師用】MIRADAS新聞 登録ツール</h1>
+<div class="sub">上級「新聞・ニュース探求 × 株式投資」学習サイトに、新聞の号を追加・修正します。このページは生徒用サイトからリンクしていません。</div></header>
+<main>
+<div class="bq"><b>使い方（3ステップ）</b>
+<ol>
+<li>下のフォームに、号の情報と記事を入れる（紙面PDFがあれば、先に「PDFをアップロード」）</li>
+<li>「サイト用データをつくる」→「コピー」</li>
+<li>「GitHubの編集画面を開く」→ 中身を全部選んで消し、貼りつけ →「Commit changes」</li>
+</ol>数分で生徒用サイトの「MIRADAS新聞」に表示されます。入力中の内容はこの端末に自動で下書き保存されます。</div>
+
+<h2>登録ずみの号</h2>
+<div class="card" id="list"><span class="muted">読みこみ中…</span></div>
+
+<h2 id="formTitle">新しい号を追加</h2>
+<div class="card">
+  <div class="g3">
+    <div><div class="lab">号</div><input class="line" id="no" type="number" min="1"></div>
+    <div><div class="lab">発行日</div><input class="line" id="date" type="date"></div>
+    <div><div class="lab">タイトル<small>（例：MIRADAS新聞 第3号）</small></div><input class="line" id="title"></div>
+  </div>
+  <div class="lab">紙面PDF<small>　papers フォルダに置いたファイル名（例：2026-12-21.pdf）、または https:// のURL。なければ空でOK</small></div>
+  <div class="row" style="margin-top:2px"><input class="line" id="pdf" style="flex:1;min-width:220px">
+    <a class="btn sm" target="_blank" rel="noopener" href="https://github.com/miradasmotoyama/-_-/upload/main/worksheets/joukyu_shinbun/papers">PDFをアップロード（GitHub）</a></div>
+  <div class="muted">PDFのファイル名は、半角英数字（例：2026-12-21.pdf）にしてください。</div>
+</div>
+<div id="arts"></div>
+<div class="row"><button class="btn" onclick="addArt()">＋ 記事を追加</button></div>
+<div class="warn">記事には「関連企業の正解」や「買うべき銘柄」は書かないでください（企業は生徒が自分で調べる方針です）。要約は事実を中心に、出典を必ず入れてください。</div>
+<div class="row">
+  <button class="btn go" onclick="build()">サイト用データをつくる</button>
+  <button class="btn gray" onclick="resetForm()">フォームを空にする</button>
+</div>
+
+<div class="card" id="out" style="display:none">
+  <h3 style="margin:0 0 6px;color:var(--dark)">サイト用データ（issues.json の中身）</h3>
+  <div class="muted" id="outNote"></div>
+  <textarea class="code" id="json" readonly></textarea>
+  <div class="row">
+    <button class="btn go" onclick="copyJson()">① コピー</button>
+    <a class="btn" target="_blank" rel="noopener" href="https://github.com/miradasmotoyama/-_-/edit/main/worksheets/joukyu_shinbun/issues.json">② GitHubの編集画面を開く</a>
+  </div>
+  <div class="muted">②の画面で、中身を全部選んで（Ctrl+A / ⌘+A）消し、貼りつけ（Ctrl+V / ⌘+V）→ 右上の「Commit changes...」→ もう一度「Commit changes」。</div>
+</div>
+</main>
+<div id="toast"></div>
+<script>
+const DKEY = "miradas-joukyu-admin:draft";
+let CUR = null, editNo = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function toast(m) { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(window._t); window._t = setTimeout(() => t.style.display = "none", 2000); }
+function artHtml(a, i) {
+  return `<div class="art"><b>記事 ${i + 1}</b>
+    <div class="lab">見出し</div><input class="line" data-a="title" value="${esc(a.title)}">
+    <div class="lab">要約<small>（2〜3行。事実を中心に）</small></div><textarea data-a="summary">${esc(a.summary)}</textarea>
+    <div class="g2"><div><div class="lab">情報源<small>（例：〇〇省の発表、〇〇社のIR）</small></div><input class="line" data-a="source" value="${esc(a.source)}"></div>
+    <div><div class="lab">情報源のURL<small>（https://）</small></div><input class="line" data-a="url" value="${esc(a.url)}"></div></div>
+    <div class="lab">タグ<small>（、で区切る。例：経済、エネルギー）</small></div><input class="line" data-a="tags" value="${esc((a.tags || []).join("、"))}">
+    <div class="row"><button class="btn sm gray" onclick="delArt(${i})">この記事を消す</button></div></div>`;
+}
+function readArts() {
+  return [...document.querySelectorAll("#arts .art")].map(d => { const o = {}; d.querySelectorAll("[data-a]").forEach(e => o[e.dataset.a] = e.value.trim()); o.tags = o.tags ? o.tags.split(/[、,，]/).map(x => x.trim()).filter(Boolean) : []; return o; });
+}
+function renderArts(arts) { $("arts").innerHTML = arts.map(artHtml).join(""); }
+function addArt() { const a = readArts(); a.push({}); renderArts(a); saveDraft(); }
+function delArt(i) { const a = readArts(); a.splice(i, 1); if (!a.length) a.push({}); renderArts(a); saveDraft(); }
+function formData() { return { no: $("no").value ? Number($("no").value) : "", date: $("date").value, title: $("title").value.trim(), pdf: $("pdf").value.trim(), articles: readArts() }; }
+function fill(d) { $("no").value = d.no || ""; $("date").value = d.date || ""; $("title").value = d.title || ""; $("pdf").value = (d.pdf || "").replace(/^papers\//, ""); renderArts(d.articles && d.articles.length ? d.articles : [{}]); }
+function saveDraft() { localStorage.setItem(DKEY, JSON.stringify({ editNo, d: formData() })); }
+document.addEventListener("input", e => { if (e.target.closest("main") && e.target.id !== "json") saveDraft(); });
+function resetForm() { if (!confirm("フォームを空にしますか？")) return; editNo = null; $("formTitle").textContent = "新しい号を追加"; fill({ no: nextNo(), title: "MIRADAS新聞 第" + nextNo() + "号" }); saveDraft(); }
+function nextNo() { return CUR && CUR.issues.length ? Math.max(...CUR.issues.map(x => Number(x.no) || 0)) + 1 : 1; }
+async function loadCur() {
+  try { const r = await fetch("issues.json", { cache: "no-store" }); if (!r.ok) throw 0; CUR = await r.json(); if (!Array.isArray(CUR.issues)) CUR.issues = []; }
+  catch (e) { CUR = null; }
+  renderList();
+}
+function renderList() {
+  if (!CUR) { $("list").innerHTML = '<span class="muted">いまのデータを読みこめませんでした。インターネット接続を確認してください（この場合、データはつくれません）。</span>'; return; }
+  const l = CUR.issues.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $("list").innerHTML = l.length ? `<table><tr><th>号</th><th>発行日</th><th>タイトル</th><th>記事</th><th></th></tr>${l.map(x => `<tr><td>${esc(x.no)}</td><td>${esc(x.date)}</td><td>${esc(x.title)}</td><td>${(x.articles || []).length}本</td><td><button class="btn sm" onclick="editIssue(${CUR.issues.indexOf(x)})">直す</button> <button class="btn sm gray" onclick="removeIssue(${CUR.issues.indexOf(x)})">消す</button></td></tr>`).join("")}</table>` : '<span class="muted">まだ登録されていません。</span>';
+}
+function editIssue(i) { const x = CUR.issues[i]; editNo = x.no; $("formTitle").textContent = `第${x.no}号を直す`; fill(x); saveDraft(); window.scrollTo(0, $("formTitle").offsetTop - 10); }
+function removeIssue(i) {
+  const x = CUR.issues[i]; if (!confirm(`第${x.no}号（${x.date}）を消すデータをつくりますか？（GitHubに貼りつけるまで、サイトは変わりません）`)) return;
+  const issues = CUR.issues.filter((_, k) => k !== i); output(issues, `第${x.no}号を消したデータです。`);
+}
+const okUrl = u => !u || /^https:\/\/[^\s"'<>]+$/i.test(u);
+function build() {
+  if (!CUR) { alert("いまのデータを読みこめていないため、つくれません。"); return; }
+  const d = formData();
+  if (!d.no || !d.date || !d.title) { alert("号・発行日・タイトルを入れてください"); return; }
+  if (d.pdf && !/^https:\/\//i.test(d.pdf) && !/^[A-Za-z0-9._-]+\.pdf$/i.test(d.pdf)) { alert("紙面PDFは、半角英数字のファイル名（例：2026-12-21.pdf）か https:// のURLにしてください"); return; }
+  if (d.pdf && !/^https:\/\//i.test(d.pdf)) d.pdf = "papers/" + d.pdf;
+  d.articles = d.articles.filter(a => a.title || a.summary || a.source || a.url);
+  if (!d.articles.length) { alert("記事を1本以上入れてください"); return; }
+  for (const [i, a] of d.articles.entries()) {
+    if (!a.title) { alert(`記事${i + 1}の見出しを入れてください`); return; }
+    if (!a.source) { alert(`記事${i + 1}の情報源を入れてください（出典は必須です）`); return; }
+    if (!okUrl(a.url)) { alert(`記事${i + 1}のURLは https:// から始まるものにしてください`); return; }
+    if (!a.url) delete a.url; if (!a.summary) delete a.summary; if (!a.tags.length) delete a.tags;
+  }
+  if (!d.pdf) delete d.pdf;
+  const others = CUR.issues.filter(x => Number(x.no) !== Number(editNo == null ? d.no : editNo));
+  if (editNo == null && CUR.issues.some(x => Number(x.no) === d.no) && !confirm(`第${d.no}号はすでにあります。上書きしますか？`)) return;
+  const issues = others.filter(x => Number(x.no) !== d.no).concat([d]).sort((a, b) => (Number(a.no) || 0) - (Number(b.no) || 0));
+  output(issues, editNo == null ? `第${d.no}号を追加したデータです。` : `第${d.no}号を直したデータです。`);
+}
+function output(issues, note) {
+  const obj = { _説明: CUR._説明 || "MIRADAS新聞の号。登録ツール（admin.html）でつくったデータです。", issues };
+  $("json").value = JSON.stringify(obj, null, 2); $("outNote").textContent = note + "（全" + issues.length + "号）";
+  $("out").style.display = ""; $("out").scrollIntoView({ behavior: "smooth" });
+}
+async function copyJson() {
+  try { await navigator.clipboard.writeText($("json").value); toast("コピーしました"); }
+  catch (e) { $("json").select(); document.execCommand("copy"); toast("コピーしました"); }
+}
+(async () => {
+  await loadCur();
+  const dr = JSON.parse(localStorage.getItem(DKEY) || "null");
+  if (dr && dr.d) { editNo = dr.editNo; if (editNo != null) $("formTitle").textContent = `第${editNo}号を直す`; fill(dr.d); }
+  else fill({ no: nextNo(), title: "MIRADAS新聞 第" + nextNo() + "号", articles: [{}] });
+})();
+</script>
+</body></html>
