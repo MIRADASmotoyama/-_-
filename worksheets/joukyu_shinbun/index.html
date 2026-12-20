@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>【上級】新聞・ニュース探求 × 株式投資　学習サイト</title>
+<style>
+:root { --main: #18695A; --pale: #E8F2EE; --dark: #0F3F36; --line: #d5dfdb; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; color: #22302c; background: #f5f8f7; line-height: 1.7; }
+header { background: var(--main); color: #fff; padding: 12px 18px 8px; }
+header h1 { font-size: 19px; margin: 0; }
+header .sub { font-size: 12.5px; opacity: .92; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 14px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+nav button { border: 1.5px solid var(--main); background: #fff; color: var(--main); border-radius: 18px; padding: 4px 12px; font-size: 14px; cursor: pointer; }
+nav button.on { background: var(--main); color: #fff; }
+main { max-width: 900px; margin: 0 auto; padding: 10px 16px 90px; }
+h2 { font-size: 19px; color: var(--main); border-bottom: 3px solid var(--main); padding-bottom: 4px; margin: 14px 0 10px; }
+h3 { font-size: 16px; margin: 0 0 6px; color: var(--dark); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 12px 0; break-inside: avoid; }
+.bq { background: var(--pale); border-left: 5px solid var(--main); padding: 8px 12px; margin: 10px 0; border-radius: 6px; font-size: 14.5px; }
+.warn { background: #fff8e6; border-left: 5px solid #b98a1d; padding: 8px 12px; margin: 10px 0; border-radius: 6px; font-size: 14px; }
+.muted { color: #5a6864; font-size: 13.5px; }
+.lab { font-size: 14px; font-weight: bold; margin-top: 10px; color: var(--dark); }
+.lab small { font-weight: normal; color: #5a6864; }
+.num { display: inline-block; background: var(--main); color: #fff; border-radius: 4px; padding: 0 7px; margin-right: 6px; font-size: 13px; }
+textarea { width: 100%; min-height: 76px; font: inherit; font-size: 15px; border: 1.5px solid #b9c6c1; border-radius: 8px; padding: 8px 10px; resize: vertical; background: #fffef8; }
+input.line, select.line { width: 100%; font: inherit; font-size: 15px; border: 1.5px solid #b9c6c1; border-radius: 8px; padding: 6px 10px; background: #fffef8; }
+textarea:focus, input.line:focus, select.line:focus { outline: none; border-color: var(--main); }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 12px; }
+@media (max-width: 640px) { .g2, .g3 { grid-template-columns: 1fr; } }
+.btn { font: inherit; font-size: 14.5px; border: 1.5px solid var(--main); background: #fff; color: var(--main); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.btn.go { background: var(--main); color: #fff; }
+.btn.sm { font-size: 13px; padding: 3px 10px; }
+.btn.gray { border-color: #b9c6c1; color: #44524e; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+.tw table { min-width: 560px; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--pale); color: var(--dark); white-space: nowrap; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+.tag { display: inline-block; font-size: 12px; background: var(--pale); color: var(--main); border-radius: 10px; padding: 0 8px; margin-right: 4px; }
+.act { display: inline-block; font-size: 12.5px; border-radius: 10px; padding: 0 8px; color: #fff; }
+.act.buy { background: #18695A; } .act.sell { background: #44524e; } .act.hold { background: #3b6fa0; } .act.pass { background: #8a8f8d; }
+.stat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 640px) { .stat { grid-template-columns: 1fr 1fr; } }
+.stat div { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.stat b { display: block; font-size: 18px; color: var(--dark); }
+.stat span { font-size: 12.5px; color: #5a6864; }
+.dec { border: 1px dashed #b9c6c1; border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: #fbfdfc; }
+.prev { background: #f1f5f3; border-radius: 6px; padding: 6px 10px; font-size: 14px; white-space: pre-wrap; margin: 4px 0; }
+.pre { white-space: pre-wrap; }
+.issue { border-left: 5px solid var(--main); }
+.art { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+.ccard { background: #fff; border: 1px solid var(--line); border-top: 6px solid var(--main); border-radius: 8px; padding: 10px 12px; }
+.ccard .nm { font-weight: bold; font-size: 16px; color: var(--dark); }
+.kv { font-size: 13.5px; margin: 3px 0; } .kv b { color: var(--main); }
+#toast { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 14px; display: none; z-index: 30; }
+#dock { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 20; }
+#dock button { font-size: 13.5px; border: 0; border-radius: 18px; padding: 7px 13px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.18); background: #fff; color: var(--dark); }
+.hide { display: none !important; }
+@media print {
+  nav, #dock, #toast, .noprint, .btn { display: none !important; }
+  body { background: #fff; } main { max-width: none; padding: 0; }
+  .card { border-color: #999; }
+  textarea, input.line, select.line { border: 1px solid #999; background: #fff; }
+}
+</style></head>
+<body>
+<header>
+  <h1>【上級】新聞・ニュース探求 × 株式投資</h1>
+  <div class="sub">ニュースを知る人から、ニュースをもとに判断・行動できる人へ。<span class="savedAt"></span></div>
+</header>
+<nav id="nav">
+  <button data-tab="intro">はじめに</button>
+  <button data-tab="paper">MIRADAS新聞</button>
+  <button data-tab="report">探求レポート</button>
+  <button data-tab="invest">投資シミュレーション</button>
+  <button data-tab="cards">企業カード</button>
+  <button data-tab="review">ふりかえり</button>
+</nav>
+<main>
+
+<!-- はじめに -->
+<section id="t-intro">
+  <h2>はじめに</h2>
+  <div class="bq"><b>このサイトでできること</b>
+    <ol style="margin:4px 0;padding-left:22px">
+      <li>MIRADAS新聞（最新号・過去号）を読む</li>
+      <li>気になった記事で「探求レポート」を書く（背景・影響・関連企業・今後の展望）</li>
+      <li>探求をもとに、毎回「投資シミュレーション」で判断を記録する</li>
+      <li>興味を持った企業の「企業カード」をつくり、あとから更新する</li>
+      <li>過去の予測と判断をふりかえり、次の判断に活かす</li>
+    </ol>
+    全8回の授業が終わったあとも、自分のペースで続けられます（「自主探求」として記録できます）。
+  </div>
+  <div class="warn"><b>大切なこと</b><br>
+    ・投資シミュレーションは<b>仮想のお金</b>です。実際のお金や本物の取引は使いません。<br>
+    ・投資は必ずもうかるものではありません。株価はニュース以外の理由でも動きます。<br>
+    ・成績は利益の大きさではなく、<b>判断の根拠と、ふりかえり</b>で見ます。<br>
+    ・企業や銘柄をすすめるサイトではありません。調べる企業は自分で選びます。
+  </div>
+  <div class="card">
+    <h3>あなたの記録</h3>
+    <div class="lab">名前（ニックネームでもOK）<small>　住所・学校名・メールアドレスなどは書かないでください</small></div>
+    <input class="line" id="nm" maxlength="30">
+    <div class="lab">仮想資金（はじめのお金）<small>　授業のルールに合わせて先生が決めます（案：100万円）。売買を記録したあとは変えられません。</small></div>
+    <div class="row"><input class="line" id="cash0" type="number" min="10000" step="10000" style="max-width:220px"> 円 <span class="muted" id="cash0note"></span></div>
+    <div class="row noprint">
+      <button class="btn go" onclick="saveIntro()">保存する</button>
+    </div>
+  </div>
+  <div class="card noprint">
+    <h3>保存について</h3>
+    <p class="muted" style="margin:0 0 6px">記録は<b>この端末のブラウザの中</b>に保存されます（サーバーには送られません）。ブラウザのデータを消すと記録も消えるので、ときどき「ファイルに保存」でバックアップしてください。別の端末で続けるときは、保存したファイルを「読みこむ」で開きます。</p>
+    <div class="row">
+      <button class="btn" onclick="saveFile()">ファイルに保存（バックアップ）</button>
+      <label class="btn">読みこむ<input type="file" accept=".json,application/json" class="hide" onchange="loadFile(this)"></label>
+      <button class="btn gray" onclick="wipe()">全部消す</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>全8回の流れ</h3>
+    <table id="plan"></table>
+    <p class="muted">ニュースは毎回その週の最新のもの。固定するのはテーマではなく、身につける分析スキルです。</p>
+  </div>
+</section>
+
+<!-- MIRADAS新聞 -->
+<section id="t-paper" class="hide">
+  <h2>MIRADAS新聞</h2>
+  <p class="muted">最新号が上に表示されます。気になる記事の「この記事で探求する」を押すと、探求レポートが始まります。新聞にない、自分で見つけたニュースで探求してもかまいません。</p>
+  <div id="paperList"></div>
+  <div class="row noprint"><button class="btn" onclick="newReport()">自分で見つけたニュースで探求する</button></div>
+</section>
+
+<!-- 探求レポート -->
+<section id="t-report" class="hide">
+  <h2>探求レポート（ニュース・投資分析レポート）</h2>
+  <div id="repList"></div>
+  <div class="row noprint"><button class="btn go" onclick="newReport()">＋ 新しいレポートを書く</button></div>
+  <div id="repForm" class="hide"></div>
+</section>
+
+<!-- 投資シミュレーション -->
+<section id="t-invest" class="hide">
+  <h2>投資シミュレーション（仮想資金）</h2>
+  <div class="warn">仮想のお金です。利益の大きさは成績になりません。だれかと金額を比べる必要もありません。</div>
+  <div class="stat" id="stat"></div>
+  <p class="muted" id="statNote"></p>
+  <div class="card"><h3>いま持っている株</h3><div id="hold"></div></div>
+  <div class="card noprint">
+    <h3>株価を記録する</h3>
+    <p class="muted" style="margin:0">次の授業などで、持っている株のいまの株価を調べて記録します（評価額の計算に使います）。</p>
+    <div class="g3">
+      <div><div class="lab">企業</div><select class="line" id="pxKey"></select></div>
+      <div><div class="lab">日付</div><input class="line" id="pxDate" type="date"></div>
+      <div><div class="lab">株価（1株・円）</div><input class="line" id="pxVal" type="number" min="0" step="any"></div>
+    </div>
+    <div class="lab">どこで調べた？<small>（例：証券取引所・企業のIRページ など）</small></div>
+    <input class="line" id="pxSrc">
+    <div class="row"><button class="btn go" onclick="addPrice()">記録する</button></div>
+  </div>
+  <div class="card"><h3>判断の記録（売買・保有・見送り）</h3>
+    <p class="muted" style="margin:0 0 6px">判断は「探求レポート」の④から記録します。</p>
+    <div id="trades"></div></div>
+  <div class="card"><h3>株価の記録</h3><div id="prices"></div></div>
+</section>
+
+<!-- 企業カード -->
+<section id="t-cards" class="hide">
+  <h2>企業カード</h2>
+  <p class="muted">新聞探求で興味を持った企業について書きためます。調べ直したら「更新する」で書き足しましょう。前の内容は「更新の記録」に残ります。</p>
+  <div class="row noprint"><button class="btn go" onclick="editCard()">＋ 企業カードをつくる</button>
+    <input class="line" id="cardQ" placeholder="企業名・銘柄コードでさがす" style="max-width:260px" oninput="renderCards()"></div>
+  <div id="cardForm" class="hide"></div>
+  <div class="cards" id="cardList"></div>
+</section>
+
+<!-- ふりかえり -->
+<section id="t-review" class="hide">
+  <h2>ふりかえり</h2>
+  <p class="muted">予測が当たったかだけでなく、「何を見落としたか」「次はどう判断を変えるか」を見ていきます。</p>
+  <div class="card"><h3>予測と検証の流れ</h3><div id="predList"></div></div>
+  <div class="card"><h3>判断の変化</h3><div id="decTimeline"></div></div>
+  <div class="card"><h3>最終回にむけて（自分の投資判断の変化・学び・今後の戦略）</h3>
+    <div class="lab">投資判断はどう変わった？</div><textarea id="fin1"></textarea>
+    <div class="lab">いちばんの学びは？</div><textarea id="fin2"></textarea>
+    <div class="lab">これからの戦略（ニュースの追い方・判断のしかた）</div><textarea id="fin3"></textarea>
+    <div class="row noprint"><button class="btn go" onclick="saveFinal()">保存する</button></div>
+  </div>
+</section>
+</main>
+
+<div id="dock" class="noprint"><button onclick="window.print()">🖨 印刷</button></div>
+<div id="toast"></div>
+
+<script>
+/* ===== 基本データ ===== */
+const KEY = "miradas-joukyu-news:v1";
+const SESSIONS = [
+  ["ニュースと企業を結びつける", "関連企業を探し、事業内容を理解し初回投資"],
+  ["企業への影響を分析する", "経営会議：メリット・デメリットを整理"],
+  ["同業他社を比較する", "投資委員会：複数企業を比較して判断"],
+  ["ニュースと株価を読み解く", "経済アナリスト：期待と実際の反応を比較"],
+  ["決算・統計・一次情報を活用する", "ファクトチェック：数字と報道の根拠を確認"],
+  ["将来の展開を予測する", "未来予測会議：シナリオとリスクを検討"],
+  ["複数のニュースを組み合わせる", "投資委員会：ニュースのつながりから資産配分を考える"],
+  ["判断を振り返り戦略を説明する", "最新ニュースの探求・最終投資判断・成果発表"],
+];
+const ACT = { buy: "購入", sell: "売却", hold: "保有継続", pass: "見送り" };
+const CARD_DEC = ["まだ決めていない", "買いたい", "保有を続けたい", "様子を見る", "いまは買わない"];
+const blank = () => ({ v: 1, name: "", cash0: 1000000, reports: [], trades: [], prices: [], cards: [], final: {}, savedAt: "" });
+let S = load();
+let ISSUES = [];
+
+function load() { try { const j = JSON.parse(localStorage.getItem(KEY) || "null"); return j && j.v === 1 ? Object.assign(blank(), j) : blank(); } catch (e) { return blank(); } }
+function persist(msg) {
+  S.savedAt = new Date().toLocaleString("ja-JP");
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { alert("保存できませんでした。ブラウザの容量をご確認ください。"); return; }
+  savedLabel(); if (msg !== false) toast(msg || "保存しました（この端末の中）");
+}
+function savedLabel() { document.querySelectorAll(".savedAt").forEach(e => e.textContent = S.savedAt ? "　｜　最後に保存：" + S.savedAt : ""); }
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = "none", 2200); }
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => /^https?:\/\/[^\s"'<>]+$/i.test((u || "").trim()) ? u.trim() : "";
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const yen = n => (Math.round(n) || 0).toLocaleString("ja-JP") + " 円";
+const sign = n => (n > 0 ? "+" : n < 0 ? "−" : "±") + Math.abs(Math.round(n)).toLocaleString("ja-JP") + " 円";
+const ckey = (name, code) => (code || "").trim() ? "c:" + code.trim().toUpperCase() : "n:" + (name || "").trim();
+const sesLabel = s => s ? "第" + s + "回" : "自主探求";
+const link = (u, t) => safeUrl(u) ? `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(t || "リンクを開く")}</a>` : "";
+
+/* ===== タブ ===== */
+function show(t) {
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hide", s.id !== "t-" + t));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  localStorage.setItem(KEY + ":tab", t); window.scrollTo(0, 0); renderTab(t);
+}
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => show(b.dataset.tab));
+function renderTab(t) { ({ intro: renderIntro, paper: renderPaper, report: renderReports, invest: renderInvest, cards: renderCards, review: renderReview })[t](); }
+
+/* ===== はじめに ===== */
+function renderIntro() {
+  $("nm").value = S.name; $("cash0").value = S.cash0;
+  const locked = S.trades.some(t => t.action === "buy" || t.action === "sell");
+  $("cash0").disabled = locked; $("cash0note").textContent = locked ? "（売買の記録があるので変更できません）" : "";
+  $("plan").innerHTML = "<tr><th>回</th><th>分析スキル</th><th>授業形式・主な活動</th></tr>" + SESSIONS.map((s, i) => `<tr><td>第${i + 1}回</td><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join("");
+}
+function saveIntro() {
+  S.name = $("nm").value.trim();
+  if (!$("cash0").disabled) { const v = Math.round(Number($("cash0").value)); if (!(v >= 10000)) { alert("仮想資金は1万円以上で入れてください"); return; } S.cash0 = v; }
+  persist();
+}
+
+/* ===== MIRADAS新聞 ===== */
+async function loadIssues() {
+  try { const r = await fetch("issues.json", { cache: "no-store" }); if (!r.ok) throw 0; const j = await r.json(); ISSUES = Array.isArray(j.issues) ? j.issues : []; }
+  catch (e) { ISSUES = null; }
+}
+function renderPaper() {
+  const el = $("paperList");
+  if (ISSUES === null) { el.innerHTML = '<div class="card muted">新聞のデータを読みこめませんでした。インターネットにつながっているか確認してください。</div>'; return; }
+  if (!ISSUES.length) { el.innerHTML = '<div class="card muted">まだ新聞が登録されていません。発行されるとここに表示されます。</div>'; return; }
+  const list = ISSUES.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  el.innerHTML = list.map((is, k) => `
+    <div class="card issue">
+      <h3>${k === 0 ? '<span class="tag">最新号</span>' : ""}${is.no ? "第" + esc(is.no) + "号　" : ""}${esc(is.title || "MIRADAS新聞")}</h3>
+      <div class="muted">発行日：${esc(is.date || "")}　${link(is.pdf || is.url, "紙面を開く")}</div>
+      ${(is.articles || []).map((a, j) => `
+        <div class="art">
+          <b>${esc(a.title)}</b> ${(a.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}
+          ${a.summary ? `<div class="pre" style="font-size:14.5px">${esc(a.summary)}</div>` : ""}
+          <div class="muted">${a.source ? "情報源：" + esc(a.source) + "　" : ""}${link(a.url, "元の情報を開く")}</div>
+          <div class="row noprint"><button class="btn sm" onclick="reportFromArticle(${ISSUES.indexOf(is)},${j})">この記事で探求する</button></div>
+        </div>`).join("")}
+    </div>`).join("");
+}
+function reportFromArticle(i, j) {
+  const is = ISSUES[i], a = (is.articles || [])[j]; if (!a) return;
+  newReport({ issue: (is.no ? "第" + is.no + "号 " : "") + (is.date || ""), title: a.title || "", source: "MIRADAS新聞" + (a.source ? "（もとの情報：" + a.source + "）" : ""), url: a.url || "", pub: is.date || "" });
+}
+
+/* ===== 投資の計算 ===== */
+function sortedTrades(list) { return (list || S.trades).slice().sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.seq || 0) - (b.seq || 0)); }
+function portfolio(trades) {
+  let cash = S.cash0; const h = {}; let err = "";
+  for (const t of sortedTrades(trades)) {
+    const k = ckey(t.name, t.code);
+    if (t.action === "buy" || t.action === "sell") {
+      const amt = t.shares * t.price;
+      if (!h[k]) h[k] = { key: k, name: t.name, code: t.code, shares: 0, cost: 0 };
+      if (t.action === "buy") { cash -= amt; h[k].shares += t.shares; h[k].cost += amt; }
+      else {
+        if (t.shares > h[k].shares) { err = `${t.date} の「${t.name}」の売却が、持っている株数（${h[k].shares}株）より多くなっています。`; }
+        const avg = h[k].shares ? h[k].cost / h[k].shares : 0;
+        h[k].cost -= avg * Math.min(t.shares, h[k].shares); h[k].shares -= t.shares; cash += amt;
+      }
+      if (cash < -0.5 && !err) err = `${t.date} の時点で仮想資金が足りなくなっています。`;
+      h[k].name = t.name || h[k].name;
+    }
+  }
+  return { cash, hold: Object.values(h).filter(x => x.shares > 0), err };
+}
+function lastPrice(k) {
+  let best = null;
+  const cand = S.prices.filter(p => p.key === k).map(p => ({ date: p.date, at: p.at || 0, price: p.price, src: "記録" }))
+    .concat(S.trades.filter(t => ckey(t.name, t.code) === k && t.price > 0).map(t => ({ date: t.date, at: t.seq || 0, price: t.price, src: ACT[t.action] })));
+  cand.forEach(c => { if (!best || c.date > best.date || (c.date === best.date && c.at >= best.at)) best = c; });
+  return best;
+}
+
+/* ===== 探求レポート ===== */
+let editing = null; // {id, decs:[...]}
+const RF = [
+  ["1", "今週のニュース・情報源", [["title", "line", "ニュースの見出し・テーマ"], ["source", "line", "情報源（新聞・サイト名）"], ["pub", "date", "記事の公開日"], ["url", "line", "リンク（あれば）"], ["primary", "area", "確かめた一次情報（公式発表・企業IR・公的統計など）と、確かめてわかったこと"]]],
+  ["2", "なぜ起きたか／誰にどのような影響があるか", [["why", "area", "なぜ起きた？（事実と、自分の解釈を分けて書く）"], ["impact", "area", "誰に、どんな影響がある？（社会・企業・市場）"]]],
+  ["3", "調査した企業と比較対象", [["companies", "area", "調査した企業（事業内容・業績・リスク）"], ["compare", "area", "比較した企業・比較してわかったこと"]]],
+  ["5", "反対材料・リスク", [["counter", "area", "自分の判断に反対する材料は？"], ["risk", "area", "考えられるリスクは？"]]],
+  ["6", "今後の予測と次回検証する指標", [["forecast", "area", "今後どうなると予測する？（「〜しそう」と予測であることがわかるように）"], ["indicators", "area", "次回たしかめる指標（株価・ニュース・統計など）"]]],
+  ["7", "前回予測の検証と改善点", [["review", "area", "前回の予測はどうだった？何を見落としていた？"], ["improve", "area", "次の判断で変えること（改善点）"]]],
+];
+function prevReport(r) {
+  const list = S.reports.filter(x => x.id !== (r && r.id)).sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.created || 0) - (b.created || 0));
+  const before = list.filter(x => !r || (x.date || "") < (r.date || "") || ((x.date || "") === (r.date || "") && (x.created || 0) < (r.created || Infinity)));
+  return before[before.length - 1] || null;
+}
+function nextSession() { const used = S.reports.map(r => r.session || 0); for (let i = 1; i <= 8; i++) if (!used.includes(i)) return i; return 0; }
+function newReport(pre) {
+  show("report");
+  const r = Object.assign({ id: "", date: today(), session: nextSession(), issue: "" }, pre || {});
+  openReport(r);
+}
+function openReport(r) {
+  editing = { id: r.id || "", decs: S.trades.filter(t => r.id && t.reportId === r.id).map(t => Object.assign({}, t)) };
+  if (!editing.decs.length) editing.decs.push({ action: "buy", name: "", code: "", shares: "", price: "", reason: "" });
+  const pr = prevReport(r);
+  const sesOpts = '<option value="0">自主探求（授業のあと・授業外）</option>' + SESSIONS.map((s, i) => `<option value="${i + 1}" ${Number(r.session) === i + 1 ? "selected" : ""}>第${i + 1}回　${esc(s[0])}</option>`).join("");
+  const f = (k, type, label) => type === "area"
+    ? `<div class="lab">${esc(label)}</div><textarea data-f="${k}">${esc(r[k] || "")}</textarea>`
+    : `<div class="lab">${esc(label)}</div><input class="line" data-f="${k}" ${type === "date" ? 'type="date"' : ""} value="${esc(r[k] || "")}">`;
+  const block = ([n, h, fields]) => `<div class="card"><h3><span class="num">${n}</span>${esc(h)}</h3>${n === "7" && pr ? `<div class="muted">前回（${esc(sesLabel(pr.session))}・${esc(pr.date)}）の予測と指標：</div><div class="prev">${esc(pr.forecast || "（予測なし）")}${pr.indicators ? "\n▶ たしかめる指標：" + esc(pr.indicators) : ""}</div>` : ""}${n === "7" && !pr ? '<div class="muted">はじめてのレポートなので、ここは空けておいてかまいません。</div>' : ""}${fields.map(x => f(...x)).join("")}</div>`;
+  $("repForm").innerHTML = `
+    <div class="card" style="border-top:6px solid var(--main)">
+      <h3>${r.id ? "レポートを直す" : "新しいレポート"}</h3>
+      <div class="g3">
+        <div><div class="lab">回</div><select class="line" data-f="session">${sesOpts}</select></div>
+        <div><div class="lab">日付</div><input class="line" type="date" data-f="date" value="${esc(r.date || today())}"></div>
+        <div><div class="lab">MIRADAS新聞の号<small>（あれば）</small></div><input class="line" data-f="issue" value="${esc(r.issue || "")}"></div>
+      </div>
+      <div class="muted" id="sesHint" style="margin-top:6px"></div>
+      <div class="bq" style="font-size:13.5px">書くときのルール：<b>事実</b>（記事・発表に書いてあること）／<b>解釈</b>（自分の考え）／<b>予測</b>（これからのこと）を分けて書く。AIで要約してもよいが、出典と事実は自分で確かめる。</div>
+    </div>
+    ${RF.slice(0, 3).map(block).join("")}
+    <div class="card"><h3><span class="num">4</span>投資判断（購入・売却・保有継続・見送り）と根拠</h3>
+      <div class="muted">毎回、最低1社について判断を記録します。保有継続・見送りにも根拠を書きます。</div>
+      <div id="decs"></div>
+      <div class="row noprint"><button class="btn sm" onclick="addDec()">＋ 判断をもう1つ追加</button></div>
+    </div>
+    ${RF.slice(3).map(block).join("")}
+    <div class="row noprint">
+      <button class="btn go" onclick="saveReport()">レポートを保存する</button>
+      <button class="btn gray" onclick="closeReport()">閉じる</button>
+    </div>`;
+  const sel = $("repForm").querySelector('[data-f="session"]');
+  const hint = () => { const s = Number(sel.value); $("sesHint").innerHTML = s ? `この回のスキル：<b>${esc(SESSIONS[s - 1][0])}</b>（${esc(SESSIONS[s - 1][1])}）` : "授業の回に関係なく、自分で探求した記録です。"; };
+  sel.onchange = hint; hint();
+  renderDecs();
+  $("repForm").classList.remove("hide"); $("repList").classList.add("hide");
+  document.querySelector("#t-report > .row").classList.add("hide");
+  window.scrollTo(0, 0);
+}
+function syncDecs() {
+  document.querySelectorAll("#decs .dec").forEach((d, i) => d.querySelectorAll("[data-d]").forEach(el => editing.decs[i][el.dataset.d] = el.value));
+}
+function renderDecs() {
+  const p = portfolio(S.trades.filter(t => t.reportId !== editing.id));
+  $("decs").innerHTML = `<div class="muted">いまの仮想資金（このレポートの判断を入れる前）：${yen(p.cash)}${p.hold.length ? "　／　保有：" + p.hold.map(h => esc(h.name) + " " + h.shares + "株").join("、") : ""}</div>` +
+    editing.decs.map((d, i) => `
+    <div class="dec">
+      <div class="g3">
+        <div><div class="lab">判断</div><select class="line" data-d="action" onchange="syncDecs();renderDecs()">${Object.entries(ACT).map(([k, v]) => `<option value="${k}" ${d.action === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+        <div><div class="lab">企業名</div><input class="line" data-d="name" value="${esc(d.name)}"></div>
+        <div><div class="lab">銘柄コード</div><input class="line" data-d="code" value="${esc(d.code)}"></div>
+      </div>
+      ${d.action === "buy" || d.action === "sell" ? `<div class="g3">
+        <div><div class="lab">株数</div><input class="line" type="number" min="1" step="1" data-d="shares" value="${esc(d.shares)}"></div>
+        <div><div class="lab">株価（1株・円）</div><input class="line" type="number" min="0" step="any" data-d="price" value="${esc(d.price)}"></div>
+        <div><div class="lab">金額</div><div class="amt" style="padding:6px 0">${d.shares && d.price ? yen(d.shares * d.price) : "—"}</div></div>
+      </div>` : `<div class="g3"><div><div class="lab">いまの株価<small>（わかれば）</small></div><input class="line" type="number" min="0" step="any" data-d="price" value="${esc(d.price)}"></div></div>`}
+      <div class="lab">根拠（どのニュース・どの情報から、なぜそう判断した？）</div><textarea data-d="reason">${esc(d.reason)}</textarea>
+      ${editing.decs.length > 1 ? `<div class="row noprint"><button class="btn sm gray" onclick="syncDecs();editing.decs.splice(${i},1);renderDecs()">この判断を消す</button></div>` : ""}
+    </div>`).join("");
+  document.querySelectorAll("#decs .dec").forEach(box => {
+    const amt = box.querySelector(".amt"); if (!amt) return;
+    const upd = () => { const n = Number(box.querySelector('[data-d="shares"]').value), pr = Number(box.querySelector('[data-d="price"]').value); amt.textContent = n > 0 && pr > 0 ? yen(n * pr) : "—"; };
+    box.querySelectorAll('[data-d="shares"], [data-d="price"]').forEach(el => el.oninput = upd);
+  });
+}
+function addDec() { syncDecs(); editing.decs.push({ action: "hold", name: "", code: "", shares: "", price: "", reason: "" }); renderDecs(); }
+function closeReport() { editing = null; $("repForm").classList.add("hide"); $("repList").classList.remove("hide"); document.querySelector("#t-report > .row").classList.remove("hide"); renderReports(); }
+function saveReport() {
+  syncDecs();
+  const old = S.reports.find(x => x.id === editing.id);
+  const r = old ? Object.assign({}, old) : { id: uid(), created: Date.now() };
+  $("repForm").querySelectorAll("[data-f]").forEach(el => r[el.dataset.f] = el.value.trim());
+  r.session = Number(r.session) || 0;
+  if (!r.title) { alert("①のニュースの見出し・テーマを書いてください"); return; }
+  if (!r.date) { alert("日付を入れてください"); return; }
+  if (r.session && S.reports.some(x => x.id !== r.id && x.session === r.session) && !confirm(`第${r.session}回のレポートはすでにあります。もう1つ追加しますか？`)) return;
+  const decs = [];
+  for (const d of editing.decs) {
+    const has = d.name.trim() || d.code.trim() || d.reason.trim() || d.shares || d.price;
+    if (!has) continue;
+    if (!d.name.trim()) { alert("④の判断に企業名を書いてください"); return; }
+    if (!d.reason.trim()) { alert(`④「${d.name}」の根拠を書いてください（保有継続・見送りにも根拠が必要です）`); return; }
+    const t = { id: d.id || uid(), seq: d.seq || Date.now() + decs.length, reportId: r.id, date: r.date, action: d.action, name: d.name.trim(), code: d.code.trim(), reason: d.reason.trim(), price: Number(d.price) || 0, shares: 0 };
+    if (t.action === "buy" || t.action === "sell") {
+      t.shares = Math.round(Number(d.shares));
+      if (!(t.shares > 0) || !(t.price > 0)) { alert(`④「${t.name}」の株数と株価を入れてください`); return; }
+    }
+    decs.push(t);
+  }
+  if (!decs.length && !confirm("④の投資判断がまだありません。毎回、最低1社について判断（見送りでもOK）を記録します。このまま保存しますか？")) return;
+  const others = S.trades.filter(t => t.reportId !== r.id);
+  const p = portfolio(others.concat(decs));
+  if (p.err) { alert("保存できません：" + p.err); return; }
+  r.updated = Date.now();
+  S.reports = S.reports.filter(x => x.id !== r.id).concat([r]);
+  S.trades = others.concat(decs);
+  persist("レポートを保存しました");
+  editing.id = r.id; closeReport();
+}
+function delReport(id) {
+  const r = S.reports.find(x => x.id === id); if (!r) return;
+  if (!confirm(`「${r.title}」のレポートと、その中の投資判断を消します。よろしいですか？`)) return;
+  const rest = S.trades.filter(t => t.reportId !== id);
+  const p = portfolio(rest); if (p.err) { alert("消せません：あとの記録と合わなくなります（" + p.err + "）"); return; }
+  S.reports = S.reports.filter(x => x.id !== id); S.trades = rest; persist("消しました"); renderReports();
+}
+function renderReports() {
+  if (editing) return;
+  const list = S.reports.slice().sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.created || 0) - (a.created || 0));
+  $("repList").innerHTML = list.length ? list.map(r => {
+    const ds = S.trades.filter(t => t.reportId === r.id);
+    return `<div class="card">
+      <h3><span class="tag">${esc(sesLabel(r.session))}</span>${esc(r.title)}</h3>
+      <div class="muted">${esc(r.date)}${r.source ? "　情報源：" + esc(r.source) : ""}　${link(r.url, "記事を開く")}</div>
+      ${ds.length ? `<div style="margin-top:4px">${ds.map(t => `<span class="act ${t.action}">${ACT[t.action]}</span> ${esc(t.name)}${t.shares ? " " + t.shares + "株" : ""}`).join("　")}</div>` : '<div class="muted">投資判断：まだありません</div>'}
+      ${r.forecast ? `<div class="kv"><b>予測：</b>${esc(r.forecast)}</div>` : ""}
+      <div class="row noprint"><button class="btn sm" onclick="openReport(S.reports.find(x=>x.id==='${r.id}'))">開く・直す</button><button class="btn sm gray" onclick="delReport('${r.id}')">消す</button></div>
+    </div>`;
+  }).join("") : '<div class="card muted">まだレポートがありません。「MIRADAS新聞」から記事を選ぶか、下のボタンから書きはじめましょう。</div>';
+}
+
+/* ===== 投資シミュレーション ===== */
+function renderInvest() {
+  const p = portfolio();
+  let val = 0, cost = 0, unknown = 0;
+  p.hold.forEach(h => { const lp = lastPrice(h.key); h.lp = lp; if (lp) val += lp.price * h.shares; else unknown++; cost += h.cost; });
+  const total = p.cash + val;
+  $("stat").innerHTML = `
+    <div><span>はじめの仮想資金</span><b>${yen(S.cash0)}</b></div>
+    <div><span>現金（仮想）</span><b>${yen(p.cash)}</b></div>
+    <div><span>株の評価額（最新の記録株価）</span><b>${yen(val)}</b></div>
+    <div><span>合計（参考）</span><b>${yen(total)}</b><span>${sign(total - S.cash0)}</span></div>`;
+  $("statNote").textContent = (p.err ? "⚠ " + p.err + "　" : "") + (unknown ? "株価の記録がない株があります。" : "") + "評価額は、自分で記録した最新の株価で計算した参考の数字です（手数料・税金は考えていません）。";
+  $("hold").innerHTML = p.hold.length ? `<div class="tw"><table><tr><th>企業</th><th class="r">株数</th><th class="r">平均取得単価</th><th class="r">最新の株価（日付）</th><th class="r">評価額</th><th class="r">評価損益（参考）</th></tr>` +
+    p.hold.map(h => `<tr><td>${esc(h.name)}${h.code ? "（" + esc(h.code) + "）" : ""}</td><td class="r">${h.shares}</td><td class="r">${yen(h.cost / h.shares)}</td><td class="r">${h.lp ? yen(h.lp.price) + "<br><span class='muted'>" + esc(h.lp.date) + "</span>" : "—"}</td><td class="r">${h.lp ? yen(h.lp.price * h.shares) : "—"}</td><td class="r">${h.lp ? sign(h.lp.price * h.shares - h.cost) : "—"}</td></tr>`).join("") + "</table></div>"
+    : '<div class="muted">まだ株を持っていません。</div>';
+  const keys = p.hold.map(h => [h.key, h.name + (h.code ? "（" + h.code + "）" : "")]);
+  S.trades.forEach(t => { const k = ckey(t.name, t.code); if (!keys.some(x => x[0] === k)) keys.push([k, t.name + (t.code ? "（" + t.code + "）" : "")]); });
+  $("pxKey").innerHTML = keys.length ? keys.map(([k, n]) => `<option value="${esc(k)}">${esc(n)}</option>`).join("") : '<option value="">（判断を記録した企業がまだありません）</option>';
+  if (!$("pxDate").value) $("pxDate").value = today();
+  const ts = sortedTrades().reverse();
+  $("trades").innerHTML = ts.length ? `<div class="tw"><table><tr><th>日付</th><th>判断</th><th>企業</th><th class="r">株数</th><th class="r">株価</th><th>根拠</th></tr>` +
+    ts.map(t => { const r = S.reports.find(x => x.id === t.reportId); return `<tr><td>${esc(t.date)}<br><span class="muted">${r ? esc(sesLabel(r.session)) : ""}</span></td><td><span class="act ${t.action}">${ACT[t.action]}</span></td><td>${esc(t.name)}${t.code ? "<br><span class='muted'>" + esc(t.code) + "</span>" : ""}</td><td class="r">${t.shares || ""}</td><td class="r">${t.price ? yen(t.price) : ""}</td><td class="pre">${esc(t.reason)}</td></tr>`; }).join("") + "</table></div>"
+    : '<div class="muted">まだ記録がありません。</div>';
+  const ps = S.prices.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  $("prices").innerHTML = ps.length ? `<div class="tw"><table><tr><th>日付</th><th>企業</th><th class="r">株価</th><th>どこで調べた？</th><th class="noprint"></th></tr>` +
+    ps.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.label)}</td><td class="r">${yen(x.price)}</td><td>${esc(x.src)}</td><td class="noprint"><button class="btn sm gray" onclick="delPrice('${x.id}')">消す</button></td></tr>`).join("") + "</table></div>"
+    : '<div class="muted">まだ記録がありません。</div>';
+}
+function addPrice() {
+  const k = $("pxKey").value, v = Number($("pxVal").value), d = $("pxDate").value;
+  if (!k) { alert("先に探求レポートで投資判断を記録してください"); return; }
+  if (!(v > 0) || !d) { alert("日付と株価を入れてください"); return; }
+  S.prices.push({ id: uid(), key: k, label: $("pxKey").selectedOptions[0].textContent, date: d, at: Date.now(), price: v, src: $("pxSrc").value.trim() });
+  $("pxVal").value = ""; $("pxSrc").value = ""; persist("株価を記録しました"); renderInvest();
+}
+function delPrice(id) { if (!confirm("この株価の記録を消しますか？")) return; S.prices = S.prices.filter(x => x.id !== id); persist("消しました"); renderInvest(); }
+
+/* ===== 企業カード ===== */
+const CF = [["name", "line", "企業名"], ["code", "line", "銘柄コード"], ["business", "area", "主な事業内容"], ["news", "area", "注目したニュース（日付・情報源も）"], ["impact", "area", "ニュースによる企業への影響"], ["strengths", "area", "企業の強み"], ["issues", "area", "企業の課題"], ["outlook", "area", "今後の成長予測（予測であることがわかるように）"], ["decision", "sel", "投資判断"], ["reason", "area", "投資判断の理由"]];
+let cardEditing = null;
+function editCard(id) {
+  const c = S.cards.find(x => x.id === id) || {};
+  cardEditing = id || "";
+  $("cardForm").innerHTML = `<div class="card" style="border-top:6px solid var(--main)"><h3>${id ? "企業カードを更新する" : "新しい企業カード"}</h3>` +
+    CF.map(([k, t, l]) => t === "area" ? `<div class="lab">${esc(l)}</div><textarea data-c="${k}">${esc(c[k] || "")}</textarea>`
+      : t === "sel" ? `<div class="lab">${esc(l)}</div><select class="line" data-c="${k}">${CARD_DEC.map(v => `<option ${c[k] === v ? "selected" : ""}>${v}</option>`).join("")}</select>`
+      : `<div class="lab">${esc(l)}</div><input class="line" data-c="${k}" value="${esc(c[k] || "")}">`).join("") +
+    `${id ? '<div class="lab">今回、何を調べ直した？<small>（更新の記録に残ります）</small></div><input class="line" data-c="memo">' : ""}
+    <div class="row noprint"><button class="btn go" onclick="saveCard()">保存する</button><button class="btn gray" onclick="cardEditing=null;$('cardForm').classList.add('hide');renderCards()">閉じる</button></div></div>`;
+  $("cardForm").classList.remove("hide"); $("cardList").classList.add("hide"); window.scrollTo(0, 0);
+}
+function saveCard() {
+  const v = {}; $("cardForm").querySelectorAll("[data-c]").forEach(el => v[el.dataset.c] = el.value.trim());
+  if (!v.name) { alert("企業名を書いてください"); return; }
+  const memo = v.memo || ""; delete v.memo;
+  const old = S.cards.find(x => x.id === cardEditing);
+  if (old) {
+    const changed = CF.some(([k]) => (old[k] || "") !== (v[k] || ""));
+    if (changed) { const snap = {}; CF.forEach(([k]) => snap[k] = old[k] || ""); old.history = (old.history || []).concat([{ date: old.updatedDate || old.createdDate, snap, memo }]); }
+    Object.assign(old, v, { updatedDate: today(), updated: Date.now() });
+  } else S.cards.push(Object.assign({ id: uid(), createdDate: today(), updatedDate: today(), created: Date.now(), history: [] }, v));
+  cardEditing = null; $("cardForm").classList.add("hide"); persist("企業カードを保存しました"); renderCards();
+}
+function delCard(id) { const c = S.cards.find(x => x.id === id); if (c && confirm(`「${c.name}」の企業カードを消しますか？`)) { S.cards = S.cards.filter(x => x.id !== id); persist("消しました"); renderCards(); } }
+function renderCards() {
+  if (cardEditing !== null) return;
+  $("cardList").classList.remove("hide");
+  const q = ($("cardQ").value || "").trim().toLowerCase();
+  const list = S.cards.filter(c => !q || (c.name + " " + (c.code || "")).toLowerCase().includes(q)).sort((a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0));
+  $("cardList").innerHTML = list.length ? list.map(c => {
+    const k = ckey(c.name, c.code);
+    const rel = S.trades.filter(t => ckey(t.name, t.code) === k || (!c.code && t.name === c.name));
+    return `<div class="ccard">
+      <div class="nm">${esc(c.name)} ${c.code ? `<span class="tag">${esc(c.code)}</span>` : ""}</div>
+      <div class="muted">つくった日：${esc(c.createdDate)}　更新：${esc(c.updatedDate)}</div>
+      ${CF.slice(2).map(([k2, , l]) => c[k2] ? `<div class="kv"><b>${esc(l.replace(/（.*?）/g, ""))}：</b><span class="pre">${esc(c[k2])}</span></div>` : "").join("")}
+      ${rel.length ? `<div class="kv"><b>シミュレーションでの判断：</b>${rel.map(t => `${esc(t.date)} <span class="act ${t.action}">${ACT[t.action]}</span>`).join("　")}</div>` : ""}
+      ${(c.history || []).length ? `<details><summary class="muted">更新の記録（${c.history.length}件）</summary>${c.history.slice().reverse().map(h => `<div class="prev"><b>${esc(h.date)} の内容</b>${h.memo ? "　（このあと調べ直したこと：" + esc(h.memo) + "）" : ""}\n${CF.slice(2).filter(([k2]) => h.snap[k2]).map(([k2, , l]) => "・" + l.replace(/（.*?）/g, "") + "：" + esc(h.snap[k2])).join("\n")}</div>`).join("")}</details>` : ""}
+      <div class="row noprint"><button class="btn sm" onclick="editCard('${c.id}')">更新する</button><button class="btn sm gray" onclick="delCard('${c.id}')">消す</button></div>
+    </div>`;
+  }).join("") : `<div class="card muted">${q ? "見つかりませんでした。" : "まだ企業カードがありません。"}</div>`;
+}
+
+/* ===== ふりかえり ===== */
+function renderReview() {
+  const rs = S.reports.slice().sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.created || 0) - (b.created || 0));
+  $("predList").innerHTML = rs.length ? `<div class="tw"><table><tr><th>回・日付</th><th>ニュース</th><th>予測・たしかめる指標</th><th>次の回での検証・改善点</th></tr>` +
+    rs.map((r, i) => { const n = rs[i + 1]; return `<tr><td>${esc(sesLabel(r.session))}<br><span class="muted">${esc(r.date)}</span></td><td>${esc(r.title)}</td><td class="pre">${esc(r.forecast || "—")}${r.indicators ? "\n▶ " + esc(r.indicators) : ""}</td><td class="pre">${n ? esc(n.review || "（まだ書いていません）") + (n.improve ? "\n▶ 改善：" + esc(n.improve) : "") : '<span class="muted">次のレポートで検証します</span>'}</td></tr>`; }).join("") + "</table></div>"
+    : '<div class="muted">レポートを書くと、ここに予測と検証が並びます。</div>';
+  const ts = sortedTrades();
+  $("decTimeline").innerHTML = ts.length ? `<div class="tw"><table><tr><th>日付</th><th>企業</th><th>判断</th><th>根拠</th></tr>` + ts.map(t => `<tr><td>${esc(t.date)}</td><td>${esc(t.name)}</td><td><span class="act ${t.action}">${ACT[t.action]}</span></td><td class="pre">${esc(t.reason)}</td></tr>`).join("") + "</table></div>"
+    : '<div class="muted">まだ判断の記録がありません。</div>';
+  ["fin1", "fin2", "fin3"].forEach(k => $(k).value = (S.final || {})[k] || "");
+}
+function saveFinal() { S.final = { fin1: $("fin1").value, fin2: $("fin2").value, fin3: $("fin3").value }; persist(); }
+
+/* ===== ファイル ===== */
+function saveFile() {
+  const b = new Blob([JSON.stringify({ app: "miradas-joukyu-news", data: S }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "miradas-joukyu-news_" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function loadFile(inp) {
+  const f = inp.files[0]; if (!f) return; const rd = new FileReader();
+  rd.onload = () => { try { const j = JSON.parse(rd.result); if (j.app !== "miradas-joukyu-news" || !j.data || j.data.v !== 1) throw 0;
+    if (!confirm("いまの記録を、このファイルの内容に置きかえます。よろしいですか？")) return;
+    S = Object.assign(blank(), j.data); persist("読みこみました"); show("intro"); } catch (e) { alert("このサイトのファイルではないため読みこめませんでした"); } inp.value = ""; };
+  rd.readAsText(f);
+}
+function wipe() { if (confirm("このサイトの記録を全部消します。消したものは元に戻せません。よろしいですか？") && confirm("本当に消しますか？（ファイルに保存していない記録は戻りません）")) { localStorage.removeItem(KEY); S = blank(); savedLabel(); toast("消しました"); show("intro"); } }
+
+/* ===== はじまり ===== */
+savedLabel();
+loadIssues().then(() => { if (!$("t-paper").classList.contains("hide")) renderPaper(); });
+show(localStorage.getItem(KEY + ":tab") || "intro");
+</script>
+</body></html>
